@@ -161,6 +161,9 @@
         .game-card:nth-child(1) { animation-delay: 0.15s; }
         .game-card:nth-child(2) { animation-delay: 0.3s; }
         .game-card:nth-child(3) { animation-delay: 0.45s; }
+        .game-card:nth-child(4) { animation-delay: 0.6s; }
+        .game-card:nth-child(5) { animation-delay: 0.75s; }
+        .game-card:nth-child(6) { animation-delay: 0.9s; }
 
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(40px); }
@@ -413,6 +416,12 @@
                 <div class="play-hint"></div>
             </div>
 
+
+                <div class="game-card" onclick="playGame('flip7')"><div class="card-bg" style="background-image: radial-gradient(circle at 22% 28%, #65d1ca 0, transparent 35%), linear-gradient(130deg, #164b57, #101a32 78%);"></div><div class="card-overlay"></div><div class="card-border"></div><div class="card-content"><h2 class="game-title">فليب 7</h2><p class="game-description">اجمع النقاط بحذر… ورقة واحدة قد تقلب الجولة!</p></div><div class="play-hint"></div></div>
+
+                <div class="game-card" onclick="playGame('mdqsh')"><div class="card-bg" style="background-image: radial-gradient(circle at 78% 24%, #d5a552 0, transparent 34%), linear-gradient(130deg, #57412a, #111a2e 78%);"></div><div class="card-overlay"></div><div class="card-border"></div><div class="card-content"><h2 class="game-title">مداقش</h2><p class="game-description">بلوت ومزايدة وتحدّي في جلسة الورق.</p></div><div class="play-hint"></div></div>
+
+                <div class="game-card" onclick="playGame('top10')"><div class="card-bg" style="background-image: radial-gradient(circle at 70% 20%, #c9a84c 0, transparent 32%), linear-gradient(130deg, #35476d, #101a32 78%);"></div><div class="card-overlay"></div><div class="card-border"></div><div class="card-content"><h2 class="game-title">توب 10</h2><p class="game-description">خمّنوا الإجابات واجمعوا النقاط — الهوست يديرها من جهاز واحد.</p></div><div class="play-hint"></div></div>
         </div>
 
         <div class="footer">
@@ -445,6 +454,12 @@
                 window.location.href = 'menBra/menBra.html';
             } else if (game === 'couch') {
                 window.location.href = 'https://m7qqmkadee.com/team/team.html';
+            } else if (game === 'flip7') {
+                window.location.href = 'https://flip-7-flyb-7.replit.app/';
+            } else if (game === 'mdqsh') {
+                window.location.href = 'https://laab-mdqsh-bwrq-lblwt.replit.app/';
+            } else if (game === 'top10') {
+                window.location.href = 'top10.html'; 
             }
         }
     </script>
