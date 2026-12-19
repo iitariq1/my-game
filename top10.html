@@ -466,7 +466,7 @@
         return '<div class="answer-row '+(owner?"found":"")+'"><span class="rank-badge">'+(i+1).toLocaleString("ar-SA")+'</span><span>'+(owner||round.done?'<span class="answer-name">'+escapeHtml(a.name)+'</span><span class="answer-stat">'+escapeHtml(a.stat)+(owner?" · "+escapeHtml(teams[owner.teamIndex].name):"")+'</span>':'<span class="answer-name">'+(q.url?'إجابة مخفية':'يبدأ بـ '+escapeHtml(a.name.replace(/^ال/,'')[0])+' · '+a.name.replace(/\s/g,'').length+' أحرف')+'</span><span class="answer-stat">المركز '+(i+1).toLocaleString("ar-SA")+'</span>')+'</span><span class="answer-points">'+(owner?"+"+(i+1).toLocaleString("ar-SA")+" نقطة":(round.done?"—":(i+1).toLocaleString("ar-SA")+" نقطة"))+'</span></div>';
       }).join("");
       const message=document.getElementById("guessMessage");message.textContent=round.message;message.className="guess-message "+round.messageType;
-      document.getElementById("guessInput").placeholder=current?'إجابة فريق '+current.name:'اكتبوا الإجابة';
+      document.getElementById("guessInput").placeholder=current?'إجابة: '+current.name:'اكتبوا الإجابة';
       document.getElementById("guessInput").disabled=round.done||winnerIndex>=0;
       document.getElementById("submitGuess").disabled=round.done||winnerIndex>=0;
       document.getElementById("finishRound").disabled=round.done||winnerIndex>=0;
@@ -501,7 +501,7 @@
         round.strikes[teamIndex]=(round.strikes[teamIndex]||0)+1;
         round.history.push({teamIndex,idx:-1,points:0,guess,strikeAdded:true});
         const strikes=round.strikes[teamIndex];
-        round.message=strikes>=3?"خطأ — الضربة الثالثة؛ انتهت محاولات "+teams[teamIndex].name+" في هذه الفئة.":"إجابة غير صحيحة — ضربة "+strikes.toLocaleString("ar-SA")+" من ٣ لفريق "+teams[teamIndex].name+".";
+        round.message=strikes>=3?"خطأ — الضربة الثالثة؛ انتهت محاولات "+teams[teamIndex].name+" في هذه الفئة.":"إجابة غير صحيحة — ضربة "+strikes.toLocaleString("ar-SA")+" من ٣ — "+teams[teamIndex].name+".";
         round.messageType="bad";
       }
       input.value="";
