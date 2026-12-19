@@ -1,0 +1,23 @@
+:root{color-scheme:dark;--bg:#070818;--gold:#b5a2ff;--card:#11152c;--card2:#1a2040;--bdr:#958aff40;--txt:#f5f6ff;--txtM:#c2c8ed;--action:linear-gradient(115deg,#7641e3,#355de3)}
+body{background:radial-gradient(ellipse at 95% 0%,#421f835e,transparent 55%),radial-gradient(ellipse at 0% 65%,#163f954d,transparent 55%),#060712;background-attachment:fixed;color:#f6f5ff;min-height:100svh}
+button,a,summary,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .16s,filter .16s,box-shadow .16s}
+:is(button:not(:disabled),a,summary,[role=button]):active{transform:scale(.966)!important;filter:brightness(1.22)}
+:is(button,a,summary,input,select):focus-visible{outline:3px solid #7dbeff;outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.55}
+.room .card,.room .player-card:not(.selected-suspect,.forensic-card),.room .room-code,.room .rcb,.room .word-box{border:1px solid #8587ec47;border-radius:21px;background:linear-gradient(135deg,#1a1e3bf5,#0c1024f5);box-shadow:0 14px 42px #03041477}
+.room :is(.fld,.card) :is(input:not([type=checkbox],[type=radio],[type=range]),select){background:#090c20;color:white;border:1px solid #656b9f;border-radius:12px;font-size:16px;min-height:46px}
+.room .btn,.room .btn-full{border-radius:14px;min-height:46px;font-weight:800}
+.room :is(.bp,.btn-purple,.btn-gold),.detective button.btn-full:not(.btn-danger,.btn-secondary,.btn-success,.btn-warning,[style]){color:white;background:var(--action)}
+.room :is(.bo,.btn-secondary){background:#22294a;color:#edefff;border:1px solid #404e7c}
+.room .stars-bg,.room .stars,#teamStars{opacity:.25;pointer-events:none}
+.room .poster{position:relative;background:linear-gradient(0deg,#080a21 1%,#0c0e2caa 31%,transparent 80%),var(--art) center 38%/cover;display:flex;flex-direction:column;justify-content:end;border-radius:20px;min-height:clamp(150px,26svh,240px);padding:20px;text-align:right;margin-bottom:14px;box-shadow:inset 0 0 0 1px #ffffff23}
+.detective{--art:url(detective.webp)}.menbra{--art:url(menbra.webp)}.couch{--art:url(couch.webp)}
+.room .poster h1{background:none;padding:0;color:white;font-size:clamp(26px,5vw,34px);font-weight:900;margin:5px 0 0;line-height:1.24;text-shadow:0 2px 8px #000;text-align:right}
+.poster small{color:#d6daff;font-weight:700}
+.room :is(#scrWelcome,#homeScreen){width:min(100%,540px);margin:auto}
+.room :is(#scrWelcome,#homeScreen) button{width:100%;margin:5px 0;background:#202848!important;border:1px solid #8f94f34d;color:white!important;box-shadow:none;font-size:16px;min-height:48px;border-radius:14px}
+.room :is(#scrWelcome,#homeScreen) button:first-of-type{background:var(--action)!important;box-shadow:0 6px 20px #4537d333}
+.room :is(#scrWelcome,#homeScreen) button:last-of-type{background:transparent!important;border-color:transparent;color:#bdc7f8!important}
+.room details{margin:0 0 10px;text-align:right}.room summary{cursor:pointer;padding:11px;color:#c0b4ff;font-weight:bold}.room summary::marker{color:#90b7ff}
+@media(hover:hover){.room button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.2)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
