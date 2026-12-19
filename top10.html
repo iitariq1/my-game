@@ -272,6 +272,49 @@
       ]}
     ];
 
+    const questionPools = {
+      sports: ["كرة القدم","كرة السلة","الكريكيت","التنس","السباحة","الكرة الطائرة","ألعاب القوى","الملاكمة","البيسبول","الرجبي","الغولف","الهوكي","كرة اليد","كرة الطاولة","الريشة الطائرة","الفورمولا 1","المصارعة","الفنون القتالية المختلطة","رفع الأثقال","الجمباز","ركوب الدراجات","التزلج","الرماية","الفروسية","التجديف","كرة الماء","الاسكواش","الكرة الشاطئية","تسلق الصخور","التزلج على الجليد","الرغبي السباعي","الجمباز الإيقاعي","الجمباز الفني","البياثلون","الكرة اللينة","الكريكيت الاختباري","سباق الخيل","التزلج السريع","الكرة الأمريكية","الهوكي على الجليد","كرة القدم الأمريكية","الترياتلون","الكاراتيه","التايكوندو","الجودو","الباركور","الغطس","السباحة الفنية","كرة الريشة","الكانوي"],
+      cars: ["تويوتا كامري","تويوتا كورولا","هوندا سيفيك","تويوتا لاندكروزر","نيسان باترول","تويوتا هايلوكس","مرسيدس الفئة S","بي إم دبليو الفئة 3","فورد موستانغ","بورشه 911","تسلا موديل 3","هوندا أكورد","فولكس فاجن جولف","جيب رانجلر","تويوتا يارس","هيونداي إلنترا","كيا سبورتاج","شيفروليه تاهو","فورد F-150","نيسان صني","لكزس ES","لكزس LX","أودي A4","بي إم دبليو X5","مرسيدس G-Class","مازدا 6","مازدا CX-5","هيونداي سوناتا","كيا K5","تويوتا راف 4","نيسان ألتيما","فورد إكسبلورر","دودج تشارجر","شيفروليه كامارو","هوندا CR-V","تويوتا برادو","ميتسوبيشي باجيرو","رنج روفر","لامبورغيني أفينتادور","فيراري 488","هيونداي توسان","كيا بيجاس","تويوتا أفالون","فولكس فاجن بيتل","فورد فييستا","هوندا أوديسي","نيسان GT-R","سوبارو WRX","شيفروليه سيلفرادو","تسلا موديل Y"],
+      countries: ["الهند","الصين","الولايات المتحدة","إندونيسيا","باكستان","نيجيريا","البرازيل","بنغلاديش","روسيا","إثيوبيا","المكسيك","اليابان","مصر","الفلبين","جمهورية الكونغو الديمقراطية","فيتنام","إيران","تركيا","ألمانيا","تايلاند","المملكة المتحدة","فرنسا","تنزانيا","جنوب أفريقيا","إيطاليا","كينيا","ميانمار","كولومبيا","كوريا الجنوبية","السودان","أوغندا","إسبانيا","الأرجنتين","الجزائر","العراق","أفغانستان","بولندا","كندا","المغرب","السعودية","أوزبكستان","بيرو","أنغولا","ماليزيا","موزمبيق","غانا","اليمن","نيبال","فنزويلا","مدغشقر"],
+      cities: ["طوكيو","دلهي","شنغهاي","دكا","القاهرة","ساو باولو","مكسيكو سيتي","بكين","مومباي","أوساكا","جاكرتا","مانيلا","كراتشي","إسطنبول","لاغوس","بوينس آيرس","كولكاتا","نيويورك","تشونغتشينغ","كينشاسا","سيول","بانكوك","تيانجين","ريو دي جانيرو","باريس","موسكو","لندن","دبي","الرياض","جدة","مكة المكرمة","الدار البيضاء","طهران","كراتشي","كوالالمبور","مدريد","روما","برلين","شيكاغو","تورونتو","سنغافورة","هونغ كونغ","سيدني","ملبورن","أمستردام","أثينا","بغداد","الخرطوم","الدوحة","أبوظبي"],
+      history: ["صلاح الدين الأيوبي","الإسكندر الأكبر","كليوباترا","نابليون بونابرت","جنكيز خان","يوليوس قيصر","حتشبسوت","أشوك العظيم","قورش الكبير","ابن سينا","ابن خلدون","عمر الخيام","طارق بن زياد","هانيبال","أوغسطس قيصر","ماري كوري","ليوناردو دافنشي","نيلسون مانديلا","مارتن لوثر كينغ","غاندي","جورج واشنطن","أبراهام لينكولن","ونستون تشرشل","نيلسون مانديلا","الملكة إليزابيث الأولى","كريستوفر كولومبوس","ماركو بولو","سقراط","أرسطو","أفلاطون","كونفوشيوس","بوذا","الإمبراطور تشين شي هوانغ","المهاتما غاندي","جان دارك","فريدريك الأكبر","بيتر الأكبر","موسى بن نصير","الظاهر بيبرس","محمد الفاتح","أتاتورك","روزفلت","توماس إديسون","الأخوان رايت","نيكولا تسلا","داروين","جاليليو","أينشتاين","ماري أنطوانيت","توت عنخ آمون"],
+      anime: ["ون بيس","ناروتو","دراغون بول","هجوم العمالقة","المحقق كونان","ديث نوت","هنتر × هنتر","بليتش","جوجوتسو كايسن","قاتل الشياطين","أكاديمية بطلي","بوكيمون","القناص","سيف النار","ون بنش مان","فول ميتال ألكيميست","كابتن ماجد","سلام دانك","هايكيو","طوكيو غول","سورد آرت أونلاين","جوجو","كود غياس","فيري تيل","الخطايا السبع المميتة","مذكرة الموت","دكتور ستون","بلو لوك","سباي × فاميلي","سولو ليفلينغ","موب سايكو 100","كوروكو نو باسكت","سلة التنين","أبطال الديجيتال","عدنان ولينا","هزيم الرعد","أنا وأخي","سالي","كونان","أبطال الكرة","جريندايزر","إينوياشا","ساموراي تشامبلو","كيميتسو نو يايبا","فيلم قلعة هاول","المخطوفة","اسمك","سوزومي","الفتى والمالك الحزين","جيران توتورو"],
+      food: ["الكبسة","المندي","المقلوبة","المسخن","الكشري","المنسف","المشاوي","الشاورما","البيتزا","البرغر","السوشي","الباستا","التاكو","البرياني","الفلافل","الحمص","الفتوش","التبولة","المحشي","الملوخية","المعكرونة بالبشاميل","المنسف الأردني","المطبق","الجريش","القرصان","المرقوق","المعصوب","الكنافة","البقلاوة","أم علي","التيراميسو","التشيزكيك","البان كيك","الدونات","الآيس كريم","الرامن","الديم سم","النودلز","الفاهيتا","السمبوسة","السلطة اليونانية","الكسكس","الطاجين","الحريرة","اللازانيا","الستيك","الدجاج المقلي","البطاطس المقلية","الوافل","الفطائر"],
+      animals: ["الأسد","النمر","الفيل الإفريقي","الزرافة","الفهد","الذئب","الدب القطبي","الدب البني","الحصان العربي","الجمل","الفيل الآسيوي","وحيد القرن","فرس النهر","الغوريلا","الشمبانزي","إنسان الغاب","الباندا العملاقة","الثعلب الأحمر","الوشق","الفهد الثلجي","الكنغر","الكوالا","البطريق الإمبراطوري","الدلفين","الحوت الأزرق","الحوت القاتل","القرش الأبيض","التمساح","السلحفاة البحرية","النسر","الصقر","البومة","الطاووس","النحلة","الفراشة","الأخطبوط","الأرنب","الغزال","الظبي","الضبع","الراكون","القنفذ","الخفاش","اللاما","الألبكة","النعامة","الكركدن","السنجاب","الببغاء","التمساح النيلي"],
+      celebrities: ["كريستيانو رونالدو","ليونيل ميسي","محمد صلاح","تايلور سويفت","سيلينا غوميز","دواين جونسون","كايلي جينر","أريانا غراندي","كيم كارداشيان","بيونسيه","جاستن بيبر","شاكيرا","زين مالك","عمرو دياب","نانسي عجرم","أحلام","محمد عبده","حسين الجسمي","عادل إمام","محمد رمضان","أحمد حلمي","توم كروز","ليوناردو دي كابريو","ويل سميث","أنجلينا جولي","براد بيت","كيانو ريفز","جوني ديب","روبرت داوني جونيور","سكارليت جوهانسون","إيما واتسون","جنيفر لورانس","ريهانا","أديل","إد شيران","بيلي آيليش","دريك","ذا ويكند","بوست مالون","لويس هاميلتون","سيرينا ويليامز","رافاييل نادال","نوفاك ديوكوفيتش","ليبرون جيمس","مايكل جوردن","كيليان مبابي","نيمار","زين الدين زيدان","ديفيد بيكهام","أوبرا وينفري"],
+      screen: ["أفاتار","تايتانيك","المنتقمون: نهاية اللعبة","الأسد الملك","فروزن 2","أفاتار: طريق الماء","حرب النجوم","المنتقمون: حرب اللانهاية","سبايدرمان: لا عودة إلى الديار","زوتوبيا","هاري بوتر","سيد الخواتم","العراب","فارس الظلام","الجوكر","إنسبشن","المنتقمون","قراصنة الكاريبي","سريع وغاضب","الجميلة والوحش","لعبة العروش","بريكنغ باد","فريندز","ذا أوفيس","شرلوك","سترينجر ثينغز","ذا لاست أوف أس","ذا ماندالوريان","لاكاسا دي بابيل","باب الحارة","طاش ما طاش","خواتم جهنم","رشاش","الهيبة","التغريبة الفلسطينية","أصدقاء العمر","ذا ووكينغ ديد","سووتس","بيكي بلايندرز","دارك","شيرنوبل","وينزداي","ذا كراون","أوزارك","لوست","هاوس","فايكنغز","سكويد غيم","موعد مع الماضي","أرض الخيال"]
+    };
+    const questionNouns = {sports:"رياضات",cars:"طرازات سيارات",countries:"دول",cities:"مدن",history:"شخصيات تاريخية",anime:"أعمال أنمي",food:"أكلات وأطباق",animals:"حيوانات",celebrities:"مشاهير",screen:"أفلام ومسلسلات"};
+    const questionStyles = ["الأكثر شهرة عالمياً","الأكثر تداولاً بين الجمهور","الأبرز في الثقافة العامة","الأكثر حضوراً في النقاشات","الأكثر شعبية حول العالم","الأكثر شهرة عبر الأجيال","الأكثر تميزاً في القوائم","الأكثر معرفة لدى الأصدقاء","الأكثر انتشاراً في العالم العربي","الأكثر حضوراً في الذاكرة","الأشهر في التحديات","الأكثر ارتباطاً بالترفيه","الأكثر تداولاً في المجالس","الأبرز من الزمن الجميل","الأكثر شهرة في الوقت الحالي"];
+    const questionForms = ["ما أشهر 10 {noun} {style}؟","اذكروا 10 من أبرز {noun} {style}.","ما قائمة أفضل 10 {noun} {style}؟","تحدي توب 10: خمّنوا {noun} {style}.","لو سألنا الجمهور، ما 10 {noun} {style} التي سيذكرها؟"];
+    function buildQuestionBank(category) {
+      const original = {question:category.question,source:category.source,url:category.url,snapshot:category.snapshot,answers:category.answers};
+      const pool = [...new Set(questionPools[category.id])];
+      const noun = questionNouns[category.id];
+      const variants = Array.from({length:150},(_,i)=>{
+        const style = questionStyles[i % questionStyles.length];
+        const form = questionForms[Math.floor(i / questionStyles.length) % questionForms.length];
+        const question = form.replaceAll("{noun}",noun).replace("{style}",style) + " — مجموعة " + (i+2).toLocaleString("ar-SA");
+        const ranked = pool.map((name,index)=>({name,index,key:Math.sin((i+1)*(index+3)*12.9898)*43758.5453 % 1})).sort((a,b)=>a.key-b.key).slice(0,10).sort((a,b)=>a.index-b.index);
+        return {question,source:"بنك ترفيهي متنوع",url:"",snapshot:"ترتيب تقريبي للتحدّي؛ قد تختلف القوائم",answers:ranked.map((item,index)=>({name:item.name,aliases:[],stat:"ترتيب ترفيهي تقريبي"}))};
+      });
+      category.questions=[original,...variants];
+      return category;
+    }
+    categories.forEach(buildQuestionBank);
+    const questionHistoryKey = "top10-question-history-v1";
+    function pickQuestion(category) {
+      let history={};
+      try { history=JSON.parse(localStorage.getItem(questionHistoryKey)||"{}"); } catch {}
+      let used=Array.isArray(history[category.id])?history[category.id]:[];
+      let available=category.questions.map((_,index)=>index).filter(index=>!used.includes(index));
+      if(!available.length){used=[];available=category.questions.map((_,index)=>index);}
+      const selected=available[Math.floor(Math.random()*available.length)];
+      history[category.id]=[...used,selected];
+      try { localStorage.setItem(questionHistoryKey,JSON.stringify(history)); } catch {}
+      return category.questions[selected];
+    }
+
     const teamInputs=document.getElementById("teamInputs");
     const setup=document.getElementById("setup");
     const match=document.getElementById("match");
@@ -311,25 +354,25 @@
     function renderCategories(){
       document.getElementById("categoryGrid").innerHTML=categories.map(c=>{
         const done=used.has(c.id),blocked=winnerIndex>=0;
-        return '<button class="category-card" type="button" '+((done||blocked)?"disabled":"")+' data-category="'+c.id+'"><span class="category-icon">'+c.icon+'</span><span><span class="category-title">'+c.name+'</span><span class="category-sub">'+(done?"انتهت هذه الفئة":"سؤال توب 10")+'</span></span>'+(done?'<span class="category-state">مغلقة ✓</span>':"")+'</button>';
+        return '<button class="category-card" type="button" '+((done||blocked)?"disabled":"")+' data-category="'+c.id+'"><span class="category-icon">'+c.icon+'</span><span><span class="category-title">'+c.name+'</span><span class="category-sub">'+(done?"انتهت هذه الفئة":c.questions.length.toLocaleString("ar-SA")+" سؤالاً · اسحبوا واحداً عشوائياً")+'</span></span>'+(done?'<span class="category-state">مغلقة ✓</span>':"")+'</button>';
       }).join("");
       document.getElementById("categoryGrid").querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>openRound(b.dataset.category)));
     }
     function openRound(id){
       const c=categories.find(x=>x.id===id);if(!c||used.has(id)||winnerIndex>=0)return;
-      round={categoryId:id,teamIndex:0,found:{},history:[],message:"",messageType:"",done:false};
+      round={categoryId:id,question:pickQuestion(c),teamIndex:0,found:{},history:[],message:"",messageType:"",done:false};
       document.getElementById("categoryPanel").classList.add("hidden");document.getElementById("roundPanel").classList.remove("hidden");render();
       document.getElementById("guessInput").focus();
     }
     function renderRound(){
-      const c=categories.find(x=>x.id===round.categoryId);
+      const c=categories.find(x=>x.id===round.categoryId),q=round.question;
       document.getElementById("roundEyebrow").textContent=c.icon+" "+c.name;
-      document.getElementById("questionText").textContent=c.question;
-      document.getElementById("sourceLine").innerHTML='المصدر: <a href="'+escapeAttr(c.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(c.source)+'</a> · '+escapeHtml(c.snapshot);
+      document.getElementById("questionText").textContent=q.question;
+      document.getElementById("sourceLine").innerHTML=q.url?'المصدر: <a href="'+escapeAttr(q.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(q.source)+'</a> · '+escapeHtml(q.snapshot):escapeHtml(q.source)+" · "+escapeHtml(q.snapshot);
       document.getElementById("turnStrip").innerHTML='<span class="muted small">الفريق الذي يجيب:</span>'+teams.map((t,i)=>'<button type="button" class="team-chip '+(round.teamIndex===i?"selected":"")+'" data-team="'+i+'" '+(round.done||winnerIndex>=0?"disabled":"")+'>'+escapeHtml(t.name)+'</button>').join("");
       document.getElementById("turnStrip").querySelectorAll("[data-team]").forEach(b=>b.addEventListener("click",()=>{round.teamIndex=Number(b.dataset.team);render();}));
       const foundCount=Object.keys(round.found).length;
-      document.getElementById("answerGrid").innerHTML=c.answers.map((a,i)=>{
+      document.getElementById("answerGrid").innerHTML=q.answers.map((a,i)=>{
         const owner=round.found[i];
         return '<div class="answer-row '+(owner?"found":"")+'"><span class="rank-badge">'+(i+1).toLocaleString("ar-SA")+'</span><span>'+ (owner||round.done?'<span class="answer-name">'+escapeHtml(a.name)+'</span><span class="answer-stat">'+escapeHtml(a.stat)+(owner?" · "+escapeHtml(teams[owner.teamIndex].name):"")+'</span>':'<span class="answer-name">إجابة مخفية</span><span class="answer-stat">المركز '+(i+1).toLocaleString("ar-SA")+'</span>')+'</span><span class="answer-points">'+(owner?"+"+(i+1).toLocaleString("ar-SA")+" نقطة":(round.done?"—":(i+1).toLocaleString("ar-SA")+" نقطة"))+'</span></div>';
       }).join("");
@@ -348,14 +391,14 @@
     function submitGuess(){
       if(!round||round.done||winnerIndex>=0)return;
       const input=document.getElementById("guessInput"),guess=input.value.trim();if(!guess){input.focus();return;}
-      const c=categories.find(x=>x.id===round.categoryId),n=normalize(guess);
-      const idx=c.answers.findIndex((a,i)=>!round.found[i]&&[a.name,...a.aliases].some(v=>normalize(v)===n));
-      const already=c.answers.findIndex(a=>[a.name,...a.aliases].some(v=>normalize(v)===n));
+      const q=round.question,n=normalize(guess);
+      const idx=q.answers.findIndex((a,i)=>!round.found[i]&&[a.name,...a.aliases].some(v=>normalize(v)===n));
+      const already=q.answers.findIndex(a=>[a.name,...a.aliases].some(v=>normalize(v)===n));
       const teamIndex=round.teamIndex;
       if(idx>=0){
         const points=idx+1;round.found[idx]={teamIndex,points};teams[teamIndex].score+=points;
         round.history.push({teamIndex,idx,points,guess});
-        round.message="إجابة صحيحة — "+teams[teamIndex].name+" حصل على "+points.toLocaleString("ar-SA")+" نقطة: "+c.answers[idx].name;
+        round.message="إجابة صحيحة — "+teams[teamIndex].name+" حصل على "+points.toLocaleString("ar-SA")+" نقطة: "+q.answers[idx].name;
         round.messageType="good";
         if(teams[teamIndex].score>=target)winnerIndex=teamIndex;
       }else{
