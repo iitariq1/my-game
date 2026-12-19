@@ -86,7 +86,7 @@
     .footer-note{margin:22px 4px 0;color:#7787a0;font-size:12px;line-height:1.8;text-align:center}
     @media(min-width:700px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:25px}.hero{padding:32px}}
     @media(max-width:430px){.wrap{width:min(100% - 18px,980px);padding-top:10px}.hero{padding:22px 18px}.panel{padding:16px}.category-card{min-height:94px;padding:12px 10px;gap:8px}.category-icon{width:40px;height:40px;flex-basis:40px;font-size:21px}.category-title{font-size:14px}.guess-row{grid-template-columns:1fr}.guess-row button{width:100%}.answer-grid{grid-template-columns:1fr}.home-link{padding:9px 10px;font-size:12px}}
-  
+
     :root{--bg:#070a18;--panel:#10172c;--panel2:#151e38;--text:#f4f6ff;--muted:#a8b3d1;--line:#303e61;--gold:#a98aff;--gold2:#85b4ff;--green:#54dfba;--red:#ff718c;--shadow:0 22px 55px rgba(1,4,16,.48)}
     body{background:radial-gradient(ellipse at 12% 0%,rgba(105,73,217,.24),transparent 34%),radial-gradient(ellipse at 96% 80%,rgba(45,100,215,.2),transparent 32%),var(--bg);color:var(--text)}
     .hero{border:1px solid #8c74ff33;background:linear-gradient(135deg,#171c39f2,#0c1329f5);box-shadow:var(--shadow)}
@@ -115,7 +115,20 @@
     button,input{transition:background .16s,border-color .16s,box-shadow .16s,transform .16s}button:active:not(:disabled){transform:scale(.98)}button:focus-visible,input:focus-visible{outline:3px solid #8e7bff99;outline-offset:2px}.category-card:disabled{filter:saturate(.55)}
     @media(max-width:580px){.turn-overview{grid-template-columns:1fr}.strike-tracker{grid-template-columns:1fr}.picker-banner{padding:12px}.answer-grid{grid-template-columns:1fr}.guess-row{grid-template-columns:1fr}.guess-row .primary-button{min-height:46px}}
 </style>
-</head>
+<link rel="stylesheet" href="night.css">
+<style>
+.wrap{max-width:760px;overflow-wrap:anywhere}.wrap:has(#match:not(.hidden)) .hero{display:none}
+.hero:after{font:italic 900 155px Arial;transform:rotate(-12deg);color:#9283ff18}
+.hero{background:linear-gradient(105deg,#253c92,#271759)}.hero p{color:#dddfff}.team-edit input,.guess-input{font-size:16px}
+#startGame,.target-chip{flex:1;min-height:48px}.target-chip{white-space:nowrap;padding:9px 4px}.target-options{gap:5px}
+.category-sub,.answer-stat{display:block}.category-card{min-width:0}.category-state{position:static}.category-card:disabled .category-sub{display:none}
+.active-team{background:linear-gradient(115deg,#6031c0,#224895);border-color:#ac9aff}.active-team small,.active-team span{color:#f1f5ff}.active-team strong{font-size:22px}
+.turn-overview,.strike-tracker{grid-template-columns:1fr 1.3fr}.strike-tracker{grid-template-columns:repeat(2,minmax(0,1fr))}.strike-team{flex-wrap:wrap}.strike-team-copy strong{font-size:14px}
+#turnStrip,.turn-overview>*{min-width:0}.score-card,.answer-row{min-width:0}.scoreboard{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+.guess-row{display:flex;flex-wrap:wrap}.guess-row input{flex:1 1 140px}.guess-row button{flex:auto;min-height:48px}
+#judge{margin:10px 0}dialog{width:min(92%,420px);background:#10142a;color:white;border:1px solid #6859aa;border-radius:20px;margin:auto;padding:22px}dialog::backdrop{background:#030718cf;backdrop-filter:blur(5px)}dialog button{display:block;width:100%;margin-top:9px}
+@media(max-width:420px){.category-card{flex-direction:column;text-align:center}.category-state{font-size:11px}.panel-heading{flex-wrap:wrap}.panel-heading .small{display:none}.strike-team{padding:8px}.target-chip{font-size:14px}.guess-row button{font-size:14px;padding:10px}.answer-row{flex-wrap:wrap}}
+</style><link rel="icon" href="logo.webp"></head>
 <body>
   <div class="wrap">
     <header class="topbar">
@@ -126,7 +139,7 @@
     <section class="hero">
       <div class="eyebrow">لعبة جماعية على جهاز واحد</div>
       <h1>توب 10</h1>
-      <p>اختاروا فئة، اسمعوا السؤال، وخمّنوا الإجابات. كلما كانت الإجابة أبعد في القائمة زادت نقاطها — والهوست يدير الجولة من جوال واحد.</p>
+      <p>الفريق اللي يختار الفئة يجاوب أولًا. بعدها تتناوبون على الإجابة. ثلاثة أخطاء تخرج الفريق من السؤال، وترجع له محاولاته في الفئة التالية.</p>
     </section>
 
     <section id="setup" class="panel">
@@ -141,7 +154,7 @@
         <button class="target-chip" type="button" data-target="200">٢٠٠ نقطة</button>
       </div>
       <div class="button-row"><button id="startGame" class="primary-button" type="button">ابدأ اللعب</button></div>
-      <div class="notice"><span>●</span><span>اللعب والتسجيل على هذا الجهاز فقط. لا توجد غرف أو مزامنة أونلاين، ولا تُرسل أسماء الفرق أو النقاط إلى أي خادم.</span></div>
+      <div class="notice"><span>●</span><span>يدير المضيف اللعب من جوال واحد. أول فريق يصل للهدف يفوز، وإذا انتهت الفئات تُحسم النتيجة بأعلى رصيد.</span></div>
     </section>
 
     <section id="match" class="hidden">
@@ -164,16 +177,18 @@
           <div id="questionText" class="question-title"></div>
           <div id="sourceLine" class="source-line"></div>
         </div>
-        <div id="turnStrip" class="turn-strip"></div>
+        <div id="turnStrip" aria-live="polite" class="turn-strip"></div>
         <div class="guess-row">
           <input id="guessInput" class="guess-input" type="text" autocomplete="off" placeholder="اكتبوا إجابة الفريق المختار">
           <button id="submitGuess" class="primary-button" type="button">تحقق من الإجابة</button>
         </div>
         <div id="guessMessage" class="guess-message" aria-live="polite"></div>
+        <button id="judge" class="quiet-button" hidden>اعتماد مرادف للمحاولة الأخيرة</button>
+        <dialog id="review"><h2>للمضيف فقط</h2><p id="reviewCopy"></p><button id="cancelReview" class="quiet-button">إلغاء</button><div id="choices"></div></dialog>
         <div id="answerGrid" class="answer-grid"></div>
         <div class="button-row"><button id="undoGuess" class="secondary-button" type="button">تراجع عن آخر محاولة</button><button id="backToCategories" class="secondary-button hidden" type="button">العودة للفئات</button></div>
       </div>
-      <p class="footer-note">النقاط بحسب ترتيب الإجابة في قائمة المصدر: المركز الأول نقطة، والثاني نقطتان، حتى المركز العاشر بعشر نقاط. يمكن فتح المصدر للتحقق من تفاصيل القائمة.</p>
+      <p class="footer-note">النقاط بحسب ترتيب الإجابة في القائمة: المركز الأول نقطة، والثاني نقطتان، حتى المركز العاشر بعشر نقاط. الإجابة المكرّرة تنقل الدور دون ضربة.</p>
     </section>
   </div>
 
@@ -325,7 +340,7 @@
         const form = questionForms[Math.floor(i / questionStyles.length) % questionForms.length];
         const question = form.replaceAll("{noun}",noun).replace("{style}",style) + " — مجموعة " + (i+2).toLocaleString("ar-SA");
         const ranked = pool.map((name,index)=>({name,index,key:Math.sin((i+1)*(index+3)*12.9898)*43758.5453 % 1})).sort((a,b)=>a.key-b.key).slice(0,10).sort((a,b)=>a.index-b.index);
-        return {question,source:"بنك ترفيهي متنوع",url:"",snapshot:"ترتيب تقريبي للتحدّي؛ قد تختلف القوائم",answers:ranked.map((item,index)=>({name:item.name,aliases:[],stat:"ترتيب ترفيهي تقريبي"}))};
+        return {question,source:"بنك ترفيهي متنوع",url:"",snapshot:"قائمة لعب مولّدة وليست إحصائية. التلميح يتجاوز «الـ» والعدد يشملها دون المسافات.",answers:ranked.map((item,index)=>({name:item.name,aliases:[],stat:"ترتيب ترفيهي تقريبي"}))};
       });
       category.questions=[original,...variants];
       return category;
@@ -335,10 +350,11 @@
     function pickQuestion(category) {
       let history={};
       try { history=JSON.parse(localStorage.getItem(questionHistoryKey)||"{}"); } catch {}
+      if(!history||typeof history!=="object"||Array.isArray(history))history={};
       let used=Array.isArray(history[category.id])?history[category.id]:[];
       let available=category.questions.map((_,index)=>index).filter(index=>!used.includes(index));
       if(!available.length){used=[];available=category.questions.map((_,index)=>index);}
-      const selected=available[Math.floor(Math.random()*available.length)];
+      const selected=available.includes(0)?0:available[Math.floor(Math.random()*available.length)];
       history[category.id]=[...used,selected];
       try { localStorage.setItem(questionHistoryKey,JSON.stringify(history)); } catch {}
       return category.questions[selected];
@@ -362,6 +378,9 @@
     document.getElementById("startGame").addEventListener("click",()=>{
       const names=[...teamInputs.querySelectorAll(".team-name")].map(i=>i.value.trim()).filter(Boolean);
       if(names.length<2){alert("أدخلوا اسمَي فريقين على الأقل.");return;}
+      if(new Set(names.map(normalize)).size!==names.length||names.some(n=>!normalize(n))){alert("اختاروا اسمًا مختلفًا وواضحًا لكل فريق.");return;}
+      document.getElementById("roundPanel").classList.add("hidden");
+      document.getElementById("categoryPanel").classList.remove("hidden");
       teams=names.map((name,id)=>({id,name,score:0}));used=new Set();round=null;winnerIndex=-1;categoryPickerIndex=0;
       setup.classList.add("hidden");match.classList.remove("hidden");render();
     });
@@ -371,16 +390,44 @@
     const semanticAliases={
       [normalize("الإمبراطورية البريطانية")]:["بريطانيا","بريطانيا العظمى","المملكة المتحدة","britain","british empire","united kingdom","uk"],
       [normalize("الولايات المتحدة")]:["أمريكا","الولايات المتحدة الأمريكية","usa","us","united states","america"],
+      [normalize("كريستيانو رونالدو")]:["رونالدو","كريستيانو","cr7"],
+      [normalize("ليونيل ميسي")]:["ميسي","messi"],
+      [normalize("الإمبراطورية الروسية")]:["روسيا"],
+      [normalize("الخلافة العباسية")]:["العباسيين","الدولة العباسية"],
+      [normalize("الخلافة الأموية")]:["الأمويين","الدولة الأموية"],
+      [normalize("السعودية")]:["المملكة العربية السعودية","ksa","saudi arabia"],
       [normalize("المملكة العربية السعودية")]:["السعودية","ksa","saudi arabia"]
     };
-    function answerMatches(guess,answer){const input=normalize(guess);const variants=[answer.name,...(answer.aliases||[]),...(semanticAliases[normalize(answer.name)]||[])];return variants.some(value=>{const key=normalize(value);return key===input||(key.startsWith("ال")&&key.slice(2)===input)||(input.startsWith("ال")&&input.slice(2)===key);});}
+    const aliases=new Map();
+    for(const c of categories){
+      for(const a of c.answers){
+        const key=normalize(a.name);
+        aliases.set(key,[...(aliases.get(key)||[]),...a.aliases]);
+      }
+    }
+    function answerMatches(guess,answer){
+      const input=normalize(guess),key=normalize(answer.name);
+      if(!input)return false;
+      const variants=[answer.name,...(aliases.get(key)||[]),...(semanticAliases[key]||[])];
+      return variants.some(v=>{
+        const name=normalize(v);
+        return input===name||input==='ال'+name||name==='ال'+input;
+      });
+    }
     function render(){
       renderScores();renderCategories();
       document.getElementById("targetCopy").textContent=target.toLocaleString("ar-SA")+" نقطة";
       const high=Math.max(0,...teams.map(t=>t.score));document.getElementById("progressFill").style.width=Math.min(100,high/target*100)+"%";
       const w=document.getElementById("winner");
       if(winnerIndex>=0){w.textContent="🏆 "+teams[winnerIndex].name+" فاز بالوصول إلى "+target.toLocaleString("ar-SA")+" نقطة!";w.classList.remove("hidden");}
-      else w.classList.add("hidden");
+      else if(used.size===categories.length){
+        const best=teams.filter(t=>t.score===high);
+        w.textContent=(best.length>1?"تعادل: ":"فاز بأعلى رصيد: ")+best.map(t=>t.name).join(" و ")+" · "+high+" نقطة";
+        w.classList.remove("hidden");
+      }else w.classList.add("hidden");
+      const over=winnerIndex>=0||used.size===categories.length;
+      document.getElementById("categoryPanel").classList.toggle("hidden",!!round||over);
+      document.getElementById("backToCategories").disabled=over;
       if(round)renderRound();
     }
     function renderScores(){
@@ -397,11 +444,12 @@
       document.getElementById("categoryGrid").querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>openRound(b.dataset.category)));
     }
     function openRound(id){
-      const c=categories.find(x=>x.id===id);if(!c||used.has(id)||winnerIndex>=0)return;
+      const c=categories.find(x=>x.id===id);if(round||!c||used.has(id)||winnerIndex>=0)return;
       const pickerIndex=categoryPickerIndex;
       round={categoryId:id,question:pickQuestion(c),teamIndex:pickerIndex,pickerIndex,strikes:teams.map(()=>0),found:{},history:[],message:"",messageType:"",done:false};
       document.getElementById("categoryPanel").classList.add("hidden");document.getElementById("roundPanel").classList.remove("hidden");render();
-      document.getElementById("guessInput").focus();
+      document.getElementById("guessInput").value="";
+      document.getElementById("roundPanel").scrollIntoView();
     }
     function renderRound(){
       const c=categories.find(x=>x.id===round.categoryId),q=round.question;
@@ -410,10 +458,12 @@
       document.getElementById("questionText").textContent=q.question;
       document.getElementById("sourceLine").innerHTML=q.url?'المصدر: <a href="'+escapeAttr(q.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(q.source)+'</a> · '+escapeHtml(q.snapshot):escapeHtml(q.source)+" · "+escapeHtml(q.snapshot);
       document.getElementById("turnStrip").innerHTML='<div class="turn-overview"><div class="picker-team"><small>اختار الفئة</small><strong>'+escapeHtml(picker.name)+'</strong><span>بدأ الإجابة أولاً</span></div><div class="active-team"><small>دور الإجابة الآن</small><strong>'+escapeHtml(current.name)+'</strong><span>اكتبوا إجابة هذا الفريق</span></div></div><div class="strike-tracker">'+teams.map((team,index)=>{const strikes=round.strikes[index]||0;const out=strikes>=3;return '<div class="strike-team '+(index===round.teamIndex&&!round.done?'is-active ':'')+(out?'is-out':'')+'"><div class="strike-team-copy"><strong>'+escapeHtml(team.name)+'</strong><small>'+(out?'انتهت المحاولات':('الضربات '+strikes.toLocaleString("ar-SA")+' / ٣'))+'</small></div><div class="strike-pips" aria-label="'+strikes+' من 3 ضربات">'+[0,1,2].map(i=>'<i class="strike-pip '+(i<strikes?'spent':'')+'"></i>').join('')+'</div></div>';}).join('')+'</div>';
-      const foundCount=Object.keys(round.found).length;
+      if(round.done)document.querySelector(".active-team").textContent="انتهى السؤال";
+      document.getElementById("judge").hidden=!round.history.at(-1)?.strikeAdded;
+      document.querySelector(".guess-row").classList.toggle("hidden",round.done);
       document.getElementById("answerGrid").innerHTML=q.answers.map((a,i)=>{
         const owner=round.found[i];
-        return '<div class="answer-row '+(owner?"found":"")+'"><span class="rank-badge">'+(i+1).toLocaleString("ar-SA")+'</span><span>'+(owner||round.done?'<span class="answer-name">'+escapeHtml(a.name)+'</span><span class="answer-stat">'+escapeHtml(a.stat)+(owner?" · "+escapeHtml(teams[owner.teamIndex].name):"")+'</span>':'<span class="answer-name">إجابة مخفية</span><span class="answer-stat">المركز '+(i+1).toLocaleString("ar-SA")+'</span>')+'</span><span class="answer-points">'+(owner?"+"+(i+1).toLocaleString("ar-SA")+" نقطة":(round.done?"—":(i+1).toLocaleString("ar-SA")+" نقطة"))+'</span></div>';
+        return '<div class="answer-row '+(owner?"found":"")+'"><span class="rank-badge">'+(i+1).toLocaleString("ar-SA")+'</span><span>'+(owner||round.done?'<span class="answer-name">'+escapeHtml(a.name)+'</span><span class="answer-stat">'+escapeHtml(a.stat)+(owner?" · "+escapeHtml(teams[owner.teamIndex].name):"")+'</span>':'<span class="answer-name">'+(q.url?'إجابة مخفية':'يبدأ بـ '+escapeHtml(a.name.replace(/^ال/,'')[0])+' · '+a.name.replace(/\s/g,'').length+' أحرف')+'</span><span class="answer-stat">المركز '+(i+1).toLocaleString("ar-SA")+'</span>')+'</span><span class="answer-points">'+(owner?"+"+(i+1).toLocaleString("ar-SA")+" نقطة":(round.done?"—":(i+1).toLocaleString("ar-SA")+" نقطة"))+'</span></div>';
       }).join("");
       const message=document.getElementById("guessMessage");message.textContent=round.message;message.className="guess-message "+round.messageType;
       document.getElementById("guessInput").placeholder=current?'إجابة فريق '+current.name:'اكتبوا الإجابة';
@@ -423,7 +473,7 @@
       document.getElementById("undoGuess").disabled=round.history.length===0||round.done;
       document.getElementById("backToCategories").classList.toggle("hidden",!round.done);
       document.getElementById("finishRound").textContent=round.done?"انتهى السؤال":"إنهاء السؤال";
-      if(!round.done&&foundCount===10)finishRound(false);
+      if(round.done)document.getElementById("backToCategories").classList.toggle("hidden",winnerIndex>=0||used.size===categories.length);
     }
     function escapeHtml(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
     function escapeAttr(s){return escapeHtml(s).replace(/'/g,"&#39;");}
@@ -432,8 +482,12 @@
       if(!round||round.done||winnerIndex>=0)return;
       const input=document.getElementById("guessInput"),guess=input.value.trim();if(!guess){input.focus();return;}
       const q=round.question,n=normalize(guess),teamIndex=round.teamIndex;
-      const idx=q.answers.findIndex((a,i)=>!round.found[i]&&answerMatches(n,a));
-      const already=q.answers.findIndex(a=>answerMatches(n,a));
+      if(!n){input.focus();return;}
+      const exact=q.answers.findIndex(a=>normalize(a.name)===n);
+      const matches=q.answers.map((a,i)=>answerMatches(n,a)?i:-1).filter(i=>i>=0);
+      if(exact<0&&matches.length>1){round.message="الإجابة تنطبق على أكثر من خيار، حدّدوا الاسم أكثر.";render();return;}
+      const already=exact>=0?exact:(matches[0]??-1);
+      const idx=round.found[already]?-1:already;
       if(idx>=0){
         const points=idx+1;round.found[idx]={teamIndex,points};teams[teamIndex].score+=points;
         round.history.push({teamIndex,idx,points,guess,strikeAdded:false});
@@ -458,14 +512,33 @@
     }
     document.getElementById("submitGuess").addEventListener("click",submitGuess);
     document.getElementById("guessInput").addEventListener("keydown",e=>{if(e.key==="Enter")submitGuess();});
-    document.getElementById("finishRound").addEventListener("click",()=>{if(round&&!round.done)finishRound(true);});
+    document.getElementById("finishRound").addEventListener("click",()=>{if(round&&!round.done&&confirm("إغلاق الفئة وكشف الإجابات المتبقية؟"))finishRound(true);});
     function finishRound(revealRest){if(!round||round.done)return;round.done=true;used.add(round.categoryId);categoryPickerIndex=(categoryPickerIndex+1)%teams.length;if(revealRest)round.message=round.strikes.every(value=>value>=3)?"انتهت محاولات جميع الفرق؛ أُغلقت الفئة وكُشفت الإجابات.":"أُغلقت الفئة وكُشفت الإجابات المتبقية.";else if(Object.keys(round.found).length===10)round.message="اكتملت الإجابات العشر وأُغلقت الفئة.";round.messageType="";render();}
-    document.getElementById("backToCategories").addEventListener("click",()=>{round=null;document.getElementById("roundPanel").classList.add("hidden");document.getElementById("categoryPanel").classList.remove("hidden");render();});
-    document.getElementById("undoGuess").addEventListener("click",()=>{
-      if(!round||!round.history.length||round.done)return;
+    document.getElementById("backToCategories").addEventListener("click",()=>{if(!round?.done)return;round=null;document.getElementById("roundPanel").classList.add("hidden");document.getElementById("categoryPanel").classList.remove("hidden");render();});
+    const review=document.getElementById("review");
+    document.getElementById("cancelReview").onclick=()=>review.close();
+    document.getElementById("judge").onclick=()=>{
+      const last=round.history.at(-1);
+      if(!last?.strikeAdded||!confirm("ستظهر الإجابات للمضيف. تأكد أن الشاشة بعيدة عن الفرق."))return;
+      document.getElementById("reviewCopy").textContent="اختر المعنى المطابق لـ «"+last.guess+"» لإلغاء الضربة واحتساب النقاط.";
+      const choices=document.getElementById("choices");choices.replaceChildren();
+      round.question.answers.forEach((a,i)=>{
+        if(round.found[i])return;
+        const button=document.createElement("button");button.className="secondary-button";button.textContent=a.name+" · "+(i+1);
+        button.onclick=()=>{
+          review.close();undo();document.getElementById("guessInput").value=a.name;submitGuess();
+        };
+        choices.append(button);
+      });
+      review.showModal();
+    };
+    document.getElementById("undoGuess").addEventListener("click",undo);
+    function undo(){
+      if(!round||!round.history.length||round.done&&!round.history.at(-1).strikeAdded)return;
+      if(round.done){used.delete(round.categoryId);categoryPickerIndex=round.pickerIndex;round.done=false;}
       const last=round.history.pop();if(last.idx>=0){delete round.found[last.idx];teams[last.teamIndex].score=Math.max(0,teams[last.teamIndex].score-last.points);if(winnerIndex===last.teamIndex)winnerIndex=-1;}if(last.strikeAdded)round.strikes[last.teamIndex]=Math.max(0,(round.strikes[last.teamIndex]||0)-1);
       round.teamIndex=last.teamIndex;round.message="تم التراجع عن آخر محاولة.";round.messageType="";render();
-    });
+    }
   </script>
 </body>
 </html>

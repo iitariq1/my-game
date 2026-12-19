@@ -12,7 +12,7 @@
 
         body {
             font-family: 'Cairo', sans-serif;
-            background: #0a1a3a;
+            background: #090b1d;
             min-height: 100vh;
             padding: 10px;
             padding-bottom: 20px;
@@ -38,7 +38,7 @@
             padding: 18px;
             margin-bottom: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            border: 1px solid rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(145,124,255, 0.15);
             animation: fadeIn 0.35s ease-out;
         }
         @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
@@ -50,19 +50,19 @@
             background: rgba(10, 26, 58, 0.7);
             border-radius: 12px;
             margin-bottom: 12px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(145,124,255, 0.2);
         }
 
         h1 {
-            font-size: 1.3em; font-weight: 800; color: #0a1a3a;
-            background: linear-gradient(135deg, #d4af37, #f5e6a3);
+            font-size: 1.3em; font-weight: 800; color: #090b1d;
+            background: linear-gradient(135deg, #ad98ff, #c9dfff);
             padding: 5px 18px; border-radius: 8px; display: inline-block;
             text-align: center; margin-bottom: 8px;
         }
 
         h2 {
-            font-size: 1em; font-weight: 800; color: #0a1a3a; text-align: center;
-            background: linear-gradient(135deg, #d4af37, #f5e6a3);
+            font-size: 1em; font-weight: 800; color: #090b1d; text-align: center;
+            background: linear-gradient(135deg, #ad98ff, #c9dfff);
             padding: 4px 14px; border-radius: 8px; display: inline-block;
             margin-bottom: 10px;
         }
@@ -73,8 +73,8 @@
 
         /* Status boxes */
         .status {
-            background: rgba(212, 175, 55, 0.08);
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(145,124,255, 0.08);
+            border: 1px solid rgba(145,124,255, 0.2);
             border-radius: 10px;
             padding: 10px 12px;
             margin: 8px 0;
@@ -88,26 +88,26 @@
         input[type="text"] {
             width: 100%; padding: 10px 14px; font-size: 15px; font-weight: 700;
             text-align: center; background: rgba(255,255,255,0.06);
-            border: 1.5px solid rgba(212, 175, 55, 0.25); border-radius: 10px;
+            border: 1.5px solid rgba(145,124,255, 0.25); border-radius: 10px;
             color: #fff; font-family: 'Cairo', sans-serif; margin-bottom: 8px;
             transition: border-color 0.2s;
         }
-        input:focus { outline: none; border-color: #d4af37; box-shadow: 0 0 0 3px rgba(212,175,55,0.15); }
+        input:focus { outline: none; border-color: #ad98ff; box-shadow: 0 0 0 3px rgba(145,124,255,0.15); }
         input::placeholder { color: rgba(255,255,255,0.4); }
 
         /* Buttons */
         .btn {
             padding: 9px 14px; border: none; border-radius: 8px; font-size: 13px;
             cursor: pointer; font-family: 'Cairo', sans-serif;
-            background: linear-gradient(135deg, #d4af37, #b8941e);
-            color: #0a1a3a; font-weight: 700; margin: 3px; transition: all 0.15s;
+            background: linear-gradient(135deg, #ad98ff, #718bff);
+            color: #090b1d; font-weight: 700; margin: 3px; transition: all 0.15s;
         }
         .btn:hover { opacity: 0.9; }
         .btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .btn:active { transform: scale(0.97); }
         .btn-full { width: 100%; margin: 4px 0; padding: 10px; }
-        .btn-gold { background: linear-gradient(135deg, #d4af37, #b8941e); color: #0a1a3a; }
-        .btn-purple { background: rgba(212,175,55,0.12); color: #d4af37; border: 1.5px solid rgba(212,175,55,0.35); }
+        .btn-gold { background: linear-gradient(135deg, #ad98ff, #718bff); color: #090b1d; }
+        .btn-purple { background: rgba(145,124,255,0.12); color: #ad98ff; border: 1.5px solid rgba(145,124,255,0.35); }
         .btn-success { background: linear-gradient(135deg, #27ae60, #2ecc71); color: #fff; }
         .btn-danger { background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; }
         .btn-secondary { background: #4a5568; color: #fff; }
@@ -118,64 +118,64 @@
         .category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 8px 0; }
         .category-btn {
             padding: 9px 6px; font-size: 13px; font-weight: 700;
-            border: 1.5px solid rgba(212,175,55,0.15); border-radius: 8px;
+            border: 1.5px solid rgba(145,124,255,0.15); border-radius: 8px;
             cursor: pointer; font-family: 'Cairo', sans-serif;
             background: rgba(255,255,255,0.04); color: #ccc;
             transition: all 0.2s; text-align: center;
         }
-        .category-btn:hover { border-color: rgba(212,175,55,0.5); color: #fff; }
+        .category-btn:hover { border-color: rgba(145,124,255,0.5); color: #fff; }
         .category-btn:active { transform: scale(0.97); }
         .category-btn.active {
-            background: linear-gradient(135deg, #d4af37, #b8941e);
-            color: #0a1a3a; border-color: #d4af37;
-            box-shadow: 0 2px 10px rgba(212,175,55,0.3);
+            background: linear-gradient(135deg, #ad98ff, #718bff);
+            color: #090b1d; border-color: #ad98ff;
+            box-shadow: 0 2px 10px rgba(145,124,255,0.3);
         }
         .category-btn-result {
             padding: 9px 6px; font-size: 13px; font-weight: 700;
-            border: 1.5px solid rgba(212,175,55,0.15); border-radius: 8px;
+            border: 1.5px solid rgba(145,124,255,0.15); border-radius: 8px;
             cursor: pointer; font-family: 'Cairo', sans-serif;
             background: rgba(255,255,255,0.04); color: #ccc;
             transition: all 0.2s; text-align: center;
         }
-        .category-btn-result:hover { border-color: rgba(212,175,55,0.5); color: #fff; }
+        .category-btn-result:hover { border-color: rgba(145,124,255,0.5); color: #fff; }
         .category-btn-result:active { transform: scale(0.97); }
         .category-btn-result.active {
-            background: linear-gradient(135deg, #d4af37, #b8941e);
-            color: #0a1a3a; border-color: #d4af37;
+            background: linear-gradient(135deg, #ad98ff, #718bff);
+            color: #090b1d; border-color: #ad98ff;
         }
 
         /* Room Code - Compact */
         .room-code {
-            background: rgba(212,175,55,0.1); border: 1.5px solid rgba(212,175,55,0.3);
+            background: rgba(145,124,255,0.1); border: 1.5px solid rgba(145,124,255,0.3);
             padding: 12px; border-radius: 12px; text-align: center; margin: 10px 0;
         }
         .room-code-number {
             font-size: 2.2em; font-weight: 900; letter-spacing: 8px;
-            color: #0a1a3a; background: linear-gradient(135deg, #d4af37, #f5e6a3);
+            color: #090b1d; background: linear-gradient(135deg, #ad98ff, #c9dfff);
             padding: 4px 16px; border-radius: 8px; display: inline-block;
         }
 
         /* Player List */
         .player-list { margin: 8px 0; }
         .player-item {
-            background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.12);
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(145,124,255,0.12);
             border-radius: 8px; padding: 10px 12px; margin: 5px 0;
             display: flex; justify-content: space-between; align-items: center;
         }
         .player-name { font-size: 0.9em; font-weight: 700; color: #fff; }
-        .points { font-size: 1em; font-weight: 800; color: #d4af37; }
+        .points { font-size: 1em; font-weight: 800; color: #ad98ff; }
         .host-badge {
-            background: #d4af37; color: #0a1a3a; padding: 2px 8px;
+            background: #ad98ff; color: #090b1d; padding: 2px 8px;
             border-radius: 6px; font-size: 11px; font-weight: 800;
         }
 
         /* Word Box - Compact */
         .word-box {
-            background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.08));
-            border: 2px solid rgba(212,175,55,0.4); border-radius: 14px;
+            background: linear-gradient(135deg, rgba(145,124,255,0.15), rgba(145,124,255,0.08));
+            border: 2px solid rgba(145,124,255,0.4); border-radius: 14px;
             padding: 20px 15px; margin: 12px 0; text-align: center;
         }
-        .word-text { font-size: 2em; font-weight: 900; color: #d4af37; }
+        .word-text { font-size: 2em; font-weight: 900; color: #ad98ff; }
 
         /* Impostor Badge */
         .impostor-badge {
@@ -187,29 +187,29 @@
         /* Vote Grid */
         .vote-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
         .vote-card {
-            background: rgba(255,255,255,0.05); border: 1.5px solid rgba(212,175,55,0.2);
+            background: rgba(255,255,255,0.05); border: 1.5px solid rgba(145,124,255,0.2);
             border-radius: 12px; padding: 14px 10px; text-align: center;
             cursor: pointer; transition: all 0.2s; min-height: 70px;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
         }
         .vote-card:hover {
-            border-color: #d4af37; background: rgba(212,175,55,0.1);
-            transform: translateY(-2px); box-shadow: 0 4px 15px rgba(212,175,55,0.2);
+            border-color: #ad98ff; background: rgba(145,124,255,0.1);
+            transform: translateY(-2px); box-shadow: 0 4px 15px rgba(145,124,255,0.2);
         }
         .vote-card.selected {
-            background: rgba(212,175,55,0.2); border-color: #d4af37;
-            border-width: 2px; box-shadow: 0 0 20px rgba(212,175,55,0.3);
+            background: rgba(145,124,255,0.2); border-color: #ad98ff;
+            border-width: 2px; box-shadow: 0 0 20px rgba(145,124,255,0.3);
         }
 
         /* Divider */
         .divider { position: relative; margin: 14px 0; text-align: center; }
         .divider::before {
             content: ''; position: absolute; top: 50%; left: 0; right: 0;
-            height: 1px; background: linear-gradient(to right, transparent, rgba(212,175,55,0.4), transparent);
+            height: 1px; background: linear-gradient(to right, transparent, rgba(145,124,255,0.4), transparent);
         }
         .divider span {
             position: relative; background: rgba(12, 28, 60, 0.95);
-            padding: 0 12px; color: #d4af37; font-weight: 700; font-size: 0.85em;
+            padding: 0 12px; color: #ad98ff; font-weight: 700; font-size: 0.85em;
         }
 
         /* Winner Announcement */
@@ -228,26 +228,24 @@
         .winner-announcement .winner-title { font-size: 1.1em; color: #fbbf24; font-weight: 800; margin-bottom: 4px; }
         .winner-announcement .winner-name-text { font-size: 1.6em; color: #fff; font-weight: 900; margin: 6px 0; }
         .winner-announcement .winner-score { font-size: 0.9em; color: #fef3c7; font-weight: 700; }
-        .winner-announcement .congrats { font-size: 0.85em; color: #d4af37; font-weight: 600; margin-top: 6px; }
+        .winner-announcement .congrats { font-size: 0.85em; color: #ad98ff; font-weight: 600; margin-top: 6px; }
 
         .guess-input { margin: 10px 0; }
 
         /* Hidden */
         .hidden { display: none !important; }
 
-        /* Ramadan badge - smaller */
-        .ramadan { font-size: 0.8em; color: #d4af37; font-weight: 600; text-align: center; margin-bottom: 8px; opacity: 0.7; }
 
         /* ========== Chat System ========== */
         .chat-fab {
             position: fixed; bottom: 20px; left: 15px; width: 48px; height: 48px;
-            border-radius: 50%; background: linear-gradient(135deg, #d4af37, #f5e6a3);
-            border: none; color: #0a1a3a; font-size: 20px; cursor: pointer; z-index: 1500;
-            box-shadow: 0 4px 16px rgba(212,175,55,0.4); display: flex; align-items: center;
+            border-radius: 50%; background: linear-gradient(135deg, #ad98ff, #c9dfff);
+            border: none; color: #090b1d; font-size: 20px; cursor: pointer; z-index: 1500;
+            box-shadow: 0 4px 16px rgba(145,124,255,0.4); display: flex; align-items: center;
             justify-content: center; touch-action: manipulation; will-change: transform;
             transition: transform 0.2s, box-shadow 0.2s;
         }
-        .chat-fab:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(212,175,55,0.6); }
+        .chat-fab:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(145,124,255,0.6); }
         .chat-fab:active { transform: scale(0.92); }
         .chat-fab.has-unread { animation: chatFabBounce 0.5s; }
         @keyframes chatFabBounce { 0%{transform:scale(1)} 20%{transform:scale(1.2)} 50%{transform:scale(0.92)} 100%{transform:scale(1)} }
@@ -255,7 +253,7 @@
             position: absolute; top: -4px; right: -4px; background: #e74c3c; color: #fff;
             font-size: 10px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px;
             display: none; align-items: center; justify-content: center; padding: 0 4px;
-            font-family: 'Cairo',sans-serif; border: 2px solid #0a1a3a;
+            font-family: 'Cairo',sans-serif; border: 2px solid #090b1d;
         }
         .chat-badge.visible { display: flex; }
         .chat-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0); z-index: 2400; pointer-events: none; transition: background 0.3s; }
@@ -265,13 +263,13 @@
             display: flex; flex-direction: column; overflow: hidden; border-radius: 18px 18px 0 0;
             box-shadow: 0 -6px 30px rgba(0,0,0,0.5); will-change: transform; transform: translateY(100%);
             transition: transform 0.35s cubic-bezier(0.32,0.72,0,1); max-height: 75vh; height: 65vh;
-            border-top: 2px solid rgba(212,175,55,0.3);
+            border-top: 2px solid rgba(145,124,255,0.3);
         }
         .chat-panel.open { transform: translateY(0); }
         .chat-drag-handle { width:100%; display:flex; justify-content:center; padding:8px 0 3px; cursor:grab; flex-shrink:0; touch-action:none; }
         .chat-drag-handle::after { content:''; width:36px; height:3px; background:rgba(255,255,255,0.2); border-radius:2px; }
         .chat-header { display:flex; justify-content:space-between; align-items:center; padding:3px 14px 8px; flex-shrink:0; }
-        .chat-header h4 { color:#d4af37; font-size:0.85em; display:flex; align-items:center; gap:6px; margin:0; }
+        .chat-header h4 { color:#ad98ff; font-size:0.85em; display:flex; align-items:center; gap:6px; margin:0; }
         .chat-header h4 span { font-size:1.1em; }
         .chat-online-dot { width:6px; height:6px; background:#2ecc71; border-radius:50%; display:inline-block; animation:onlinePulse 2s ease-in-out infinite; }
         @keyframes onlinePulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
@@ -279,24 +277,24 @@
         .chat-close-btn:hover { background:rgba(255,255,255,0.15); color:#fff; }
         .chat-messages { flex:1; overflow-y:auto; padding:6px 12px; display:flex; flex-direction:column; gap:3px; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
         .chat-messages::-webkit-scrollbar { width:2px; }
-        .chat-messages::-webkit-scrollbar-thumb { background:rgba(212,175,55,0.2); border-radius:2px; }
+        .chat-messages::-webkit-scrollbar-thumb { background:rgba(145,124,255,0.2); border-radius:2px; }
         .chat-msg { max-width:80%; padding:7px 11px; border-radius:14px; font-size:0.82em; line-height:1.5; word-wrap:break-word; word-break:break-word; opacity:0; transform:translateY(10px); animation:chatMsgIn 0.25s ease forwards; }
         @keyframes chatMsgIn { to{opacity:1;transform:translateY(0)} }
-        .chat-msg.me { align-self:flex-start; background:linear-gradient(135deg,#d4af37,#c9a230); color:#0a1a3a; border-bottom-right-radius:4px; }
+        .chat-msg.me { align-self:flex-start; background:linear-gradient(135deg,#ad98ff,#c9a230); color:#090b1d; border-bottom-right-radius:4px; }
         .chat-msg.other { align-self:flex-end; background:rgba(255,255,255,0.07); color:#e0e0e0; border-bottom-left-radius:4px; border:1px solid rgba(255,255,255,0.05); }
         .chat-msg .msg-sender { font-size:0.68em; font-weight:700; margin-bottom:1px; }
         .chat-msg.me .msg-sender { color:rgba(10,26,58,0.6); }
-        .chat-msg.other .msg-sender { color:#d4af37; }
+        .chat-msg.other .msg-sender { color:#ad98ff; }
         .chat-msg .msg-text { direction:rtl; line-height:1.5; }
         .chat-msg .msg-time { font-size:0.58em; opacity:0.4; margin-top:2px; text-align:left; }
-        .chat-msg.system-msg { align-self:center; max-width:90%; background:rgba(212,175,55,0.1); color:#d4af37; text-align:center; font-size:0.75em; padding:4px 12px; border-radius:16px; }
+        .chat-msg.system-msg { align-self:center; max-width:90%; background:rgba(145,124,255,0.1); color:#ad98ff; text-align:center; font-size:0.75em; padding:4px 12px; border-radius:16px; }
         .chat-msg.grouped { margin-top:-1px; }
         .chat-msg.grouped .msg-sender { display:none; }
-        .chat-input-area { display:flex; gap:6px; padding:8px 12px; padding-bottom:max(8px,env(safe-area-inset-bottom,8px)); background:rgba(0,0,0,0.2); border-top:1px solid rgba(212,175,55,0.08); flex-shrink:0; align-items:center; }
-        .chat-input-area input { flex:1; padding:9px 13px; border:1.5px solid rgba(212,175,55,0.15); border-radius:20px; background:rgba(255,255,255,0.05); color:#fff; font-size:14px; font-family:'Cairo',sans-serif; outline:none; }
-        .chat-input-area input:focus { border-color:rgba(212,175,55,0.5); background:rgba(255,255,255,0.08); }
+        .chat-input-area { display:flex; gap:6px; padding:8px 12px; padding-bottom:max(8px,env(safe-area-inset-bottom,8px)); background:rgba(0,0,0,0.2); border-top:1px solid rgba(145,124,255,0.08); flex-shrink:0; align-items:center; }
+        .chat-input-area input { flex:1; padding:9px 13px; border:1.5px solid rgba(145,124,255,0.15); border-radius:20px; background:rgba(255,255,255,0.05); color:#fff; font-size:14px; font-family:'Cairo',sans-serif; outline:none; }
+        .chat-input-area input:focus { border-color:rgba(145,124,255,0.5); background:rgba(255,255,255,0.08); }
         .chat-input-area input::placeholder { color:rgba(255,255,255,0.3); }
-        .chat-send-btn { width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,#d4af37,#f5e6a3); border:none; color:#0a1a3a; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; touch-action:manipulation; transition:transform 0.15s; }
+        .chat-send-btn { width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,#ad98ff,#c9dfff); border:none; color:#090b1d; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; touch-action:manipulation; transition:transform 0.15s; }
         .chat-send-btn:active { transform:scale(0.88); }
         .chat-send-btn.disabled { opacity:0.35; pointer-events:none; }
         .chat-empty { flex:1; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.15); font-size:0.85em; text-align:center; padding:15px; }
@@ -324,24 +322,24 @@
 
         /* Public Room Cards */
         .public-room-card {
-            background:rgba(255,255,255,0.05); border:1.5px solid rgba(212,175,55,0.2);
+            background:rgba(255,255,255,0.05); border:1.5px solid rgba(145,124,255,0.2);
             border-radius:10px; padding:12px; margin:6px 0; cursor:pointer;
             transition:all 0.2s; display:flex; justify-content:space-between; align-items:center;
         }
-        .public-room-card:hover { border-color:#d4af37; background:rgba(212,175,55,0.08); transform:translateY(-1px); }
+        .public-room-card:hover { border-color:#ad98ff; background:rgba(145,124,255,0.08); transform:translateY(-1px); }
         .public-room-card .room-info { flex:1; }
-        .public-room-card .room-info .room-host { color:#d4af37; font-weight:700; font-size:0.85em; }
+        .public-room-card .room-info .room-host { color:#ad98ff; font-weight:700; font-size:0.85em; }
         .public-room-card .room-info .room-details { color:#999; font-size:0.75em; margin-top:2px; }
         .public-room-card .room-players { background:rgba(46,204,113,0.15); color:#2ecc71; padding:4px 10px; border-radius:8px; font-size:0.8em; font-weight:700; }
-        .public-room-card .join-arrow { color:#d4af37; font-size:1.2em; margin-right:8px; }
+        .public-room-card .join-arrow { color:#ad98ff; font-size:1.2em; margin-right:8px; }
 
         /* Info box */
         .info-box {
-            background: rgba(0,0,0,0.2); border-right: 3px solid #d4af37;
+            background: rgba(0,0,0,0.2); border-right: 3px solid #ad98ff;
             padding: 10px 12px; border-radius: 8px; margin: 8px 0;
         }
         .info-box p { text-align: right; font-size: 0.8em; line-height: 1.7; color: #ccc; margin: 0; }
-        .info-box strong { color: #d4af37; }
+        .info-box strong { color: #ad98ff; }
 
         /* Responsive text */
         @media (max-width: 400px) {
@@ -351,44 +349,34 @@
             .room-code-number { font-size: 1.8em; }
         }
     </style>
-<!-- Code Protection -->
-<script>
-(function(){document.addEventListener('contextmenu',function(e){e.preventDefault();return false;});document.addEventListener('keydown',function(e){if(e.key==='F12')return e.preventDefault(),false;if(e.ctrlKey&&e.shiftKey&&['I','i','J','j','C','c'].includes(e.key))return e.preventDefault(),false;if(e.ctrlKey&&['u','U','s','S'].includes(e.key))return e.preventDefault(),false;});(function(){setInterval(function(){(function(){return false;})['constructor']('debugger')();},50);})();Object.defineProperty(window,'console',{get:function(){return{log:function(){},warn:function(){},error:function(){},info:function(){},debug:function(){},clear:function(){},dir:function(){},table:function(){},trace:function(){},assert:function(){},count:function(){},group:function(){},groupEnd:function(){},time:function(){},timeEnd:function(){}}}});document.addEventListener('dragstart',function(e){e.preventDefault();});document.addEventListener('copy',function(e){e.preventDefault();});document.addEventListener('cut',function(e){e.preventDefault();});})();
-</script>
-<style>*:not(input):not(textarea):not(button){-webkit-user-select:none!important;-moz-user-select:none!important;user-select:none!important;}</style>
-</head>
-<body>
+
+<link rel="stylesheet" href="../night.css">
+<link rel="icon" href="../logo.webp"></head>
+<body class="room menbra">
     <div class="stars" id="stars"></div>
 
     <div class="container">
         <!-- الشاشة الرئيسية -->
         <div id="homeScreen" class="card">
-            <div class="ramadan">☪ رمضان كريم ☪</div>
-            <div style="text-align:center;">
-                <div class="emoji">🎭</div>
-                <h1>مين برا السالفة؟</h1>
-            </div>
-
-            <div class="info-box">
+<section class="poster"><small>أسئلة وتصويت</small><h1>مين برا السالفة؟</h1></section>
+<details><summary>طريقة اللعب</summary><div class="info-box">
                 <p>
-                    <strong>📖 كيف تلعب:</strong><br>
                     لعبة جماعية! كل لاعب يحصل على كلمة من نفس الموضوع، إلا واحد... هو "برا السالفة"!<br>
                     عبر جولات الأسئلة، حاول تكتشف مين اللي ما عنده نفس الموضوع.<br>
                     <strong>🎯 الهدف:</strong> اكتشف اللي برا السالفة قبل ما يكتشف موضوعكم!
                 </p>
-            </div>
+            </div></details>
 
-            <button class="btn btn-full btn-gold" id="goToCreateBtn">🏠 إنشاء غرفة جديدة</button>
-            <button class="btn btn-full btn-purple" id="goToJoinBtn">🚪 انضمام لغرفة (بالكود)</button>
+            <button class="btn btn-full btn-gold" id="goToCreateBtn">إنشاء غرفة جديدة</button>
+            <button class="btn btn-full btn-purple" id="goToJoinBtn">انضمام لغرفة (بالكود)</button>
             <div style="margin:6px 0;"><div class="divider"><span>أو</span></div></div>
-            <button class="btn btn-full btn-success" id="goToPublicBtn">🌐 رومات عامة</button>
-            <button class="btn btn-full btn-green" id="quickJoinBtn">⚡ انضمام سريع</button>
+            <button class="btn btn-full btn-success" id="goToPublicBtn">الغرف العامة</button>
+            <button class="btn btn-full btn-green" id="quickJoinBtn">انضمام سريع</button>
             <button class="btn btn-full btn-secondary" onclick="window.location.href='../index.html'">← العودة للقائمة</button>
         </div>
 
         <!-- شاشة الرومات العامة -->
         <div id="publicRoomsScreen" class="card hidden">
-            <div class="ramadan">☪ رمضان كريم ☪</div>
             <div style="text-align:center;"><h2>🌐 رومات عامة</h2></div>
             
             <input type="text" id="publicJoinName" placeholder="اسمك للانضمام" maxlength="15">
@@ -408,7 +396,6 @@
 
         <!-- شاشة إنشاء غرفة -->
         <div id="createRoomScreen" class="card hidden">
-            <div class="ramadan">☪ رمضان كريم ☪</div>
             <h2>إنشاء غرفة جديدة</h2>
             <input type="text" id="hostName" placeholder="اسمك" maxlength="15">
 
@@ -419,7 +406,7 @@
             </div>
 
             <div id="categorySection" style="margin:8px 0;">
-                <label style="display:block;text-align:center;font-weight:700;color:#d4af37;margin-bottom:6px;font-size:0.85em;">اختر الفئة:</label>
+                <label style="display:block;text-align:center;font-weight:700;color:#ad98ff;margin-bottom:6px;font-size:0.85em;">اختر الفئة:</label>
                 <div class="category-grid">
                     <button class="category-btn active" data-category="حيوانات">🦁 حيوانات</button>
                     <button class="category-btn" data-category="أكل">🍕 أكل</button>
@@ -435,10 +422,10 @@
             </div>
 
             <div style="margin:8px 0;text-align:center;">
-                <label style="display:block;font-weight:700;color:#d4af37;margin-bottom:4px;font-size:0.85em;">نقاط الفوز: <span id="winScoreDisplay" style="color:#fbbf24;font-size:1.2em;">5</span></label>
+                <label style="display:block;font-weight:700;color:#ad98ff;margin-bottom:4px;font-size:0.85em;">نقاط الفوز: <span id="winScoreDisplay" style="color:#fbbf24;font-size:1.2em;">5</span></label>
                 <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
                     <span style="color:#666;font-size:12px;">2</span>
-                    <input type="range" id="winScoreSlider" min="2" max="7" value="5" style="width:160px;accent-color:#d4af37;cursor:pointer;">
+                    <input type="range" id="winScoreSlider" min="2" max="7" value="5" style="width:160px;accent-color:#ad98ff;cursor:pointer;">
                     <span style="color:#666;font-size:12px;">7</span>
                 </div>
             </div>
@@ -449,7 +436,6 @@
 
         <!-- شاشة الانضمام -->
         <div id="joinRoomScreen" class="card hidden">
-            <div class="ramadan">☪ أهلاً وسهلاً ☪</div>
             <h2>انضمام لغرفة</h2>
             <input type="text" id="joinPlayerName" placeholder="اسمك" maxlength="15">
             <input type="text" id="joinRoomCode" placeholder="كود الغرفة (4 أرقام)" maxlength="4" style="letter-spacing:5px;font-size:1.2em;">
@@ -459,18 +445,17 @@
 
         <!-- غرفة الانتظار -->
         <div id="lobbyScreen" class="card hidden">
-            <div class="ramadan">☪ رمضان كريم ☪</div>
             <h2>غرفة الانتظار</h2>
 
             <div class="room-code">
-                <p style="font-size:0.8em;margin-bottom:4px;color:#d4af37;">كود الغرفة:</p>
+                <p style="font-size:0.8em;margin-bottom:4px;color:#ad98ff;">كود الغرفة:</p>
                 <div class="room-code-number" id="displayCode">0000</div>
                 <br>
                 <button class="btn btn-small btn-purple" id="copyBtn" style="margin-top:6px;">📋 نسخ الكود</button>
             </div>
 
             <div id="categorySection">
-                <label style="display:block;text-align:center;font-weight:700;color:#d4af37;margin-bottom:6px;font-size:0.85em;">اختر الفئة:</label>
+                <label style="display:block;text-align:center;font-weight:700;color:#ad98ff;margin-bottom:6px;font-size:0.85em;">اختر الفئة:</label>
                 <div class="category-grid">
                     <button class="category-btn active" data-category="حيوانات">🦁 حيوانات</button>
                     <button class="category-btn" data-category="أكل">🍕 أكل</button>
@@ -506,7 +491,6 @@
 
         <!-- شاشة الكلمة -->
         <div id="wordScreen" class="card hidden">
-            <div class="ramadan">☪ تبارك الرحمن ☪</div>
             <div style="text-align:center;"><h2 id="wordTitle">كلمتك</h2></div>
 
             <div id="beforeReveal">
@@ -540,7 +524,6 @@
 
         <!-- شاشة الأسئلة المنظمة -->
         <div id="questionsScreen" class="card hidden">
-            <div class="ramadan">☪ بسم الله ☪</div>
             <div style="text-align:center;"><h2>جولة الأسئلة 🗣️</h2></div>
 
             <div id="currentQuestion" class="word-box" style="margin:10px 0;">
@@ -563,11 +546,10 @@
 
         <!-- شاشة الأسئلة الحرة -->
         <div id="freeQuestionsScreen" class="card hidden">
-            <div class="ramadan">☪ الله يوفقكم ☪</div>
             <div style="text-align:center;"><h2>أسئلة حرة 💬</h2></div>
 
             <div class="word-box" style="margin:10px 0;">
-                <p style="font-size:2em;color:#d4af37;font-weight:900;margin:0;">⏰ <span id="freeTimer">60</span></p>
+                <p style="font-size:2em;color:#ad98ff;font-weight:900;margin:0;">⏰ <span id="freeTimer">60</span></p>
                 <p style="font-size:0.85em;color:#ccc;margin-top:4px;">ثانية متبقية</p>
             </div>
 
@@ -582,7 +564,6 @@
 
         <!-- شاشة النقاش -->
         <div id="discussScreen" class="card hidden">
-            <div class="ramadan">☪ الله يوفقكم ☪</div>
             <div style="text-align:center;"><h2>وقت النقاش! 🗣️</h2></div>
 
             <div class="status">
@@ -600,7 +581,6 @@
 
         <!-- شاشة التصويت -->
         <div id="voteScreen" class="card hidden">
-            <div class="ramadan">☪ بسم الله ☪</div>
             <div style="text-align:center;"><h2>صوّت: مين برا السالفة؟</h2></div>
             <div class="vote-grid" id="voteGrid"></div>
             <div id="voteWaiting" class="status hidden">
@@ -611,7 +591,6 @@
 
         <!-- شاشة تخمين اللي برا السالفة -->
         <div id="guessScreen" class="card hidden">
-            <div class="ramadan">الله يوفقك 🌙</div>
             <div style="text-align:center;"><h2>أنت برا السالفة! 🎭</h2></div>
             <div class="status">
                 <p>💡 اختر الكلمة الصحيحة من الخيارات:</p>
@@ -626,11 +605,10 @@
 
         <!-- شاشة انتظار تخمين اللي برا السالفة -->
         <div id="waitingGuessScreen" class="card hidden">
-            <div class="ramadan">انتظروا 🌙</div>
             <div class="emoji">⏳</div>
             <div style="text-align:center;"><h2>اللي برا السالفة يخمّن...</h2></div>
             <div class="word-box">
-                <p style="font-size:0.9em;color:#ccc;">اللي برا السالفة: <span id="impostorNameWait" style="color:#d4af37;">---</span> 🎭</p>
+                <p style="font-size:0.9em;color:#ccc;">اللي برا السالفة: <span id="impostorNameWait" style="color:#ad98ff;">---</span> 🎭</p>
             </div>
             <div class="status">
                 <p>💭 يختار من 6 خيارات... إذا خمّن صح يكسب نقطة! 🎯</p>
@@ -639,7 +617,6 @@
 
         <!-- شاشة النتيجة -->
         <div id="resultScreen" class="card hidden">
-            <div class="ramadan">ما شاء الله 🌙</div>
             <div class="emoji" id="resultEmoji">🎉</div>
             <div style="text-align:center;"><h2 id="resultTitle">النتيجة</h2></div>
 
@@ -672,8 +649,8 @@
 
             <!-- نافذة اختيار الفئة للجولة الجديدة -->
             <div id="categoryModal" class="hidden" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:1000;align-items:center;justify-content:center;">
-                <div style="background:rgba(12,28,60,0.95);border-radius:14px;padding:20px;max-width:380px;width:90%;border:1.5px solid rgba(212,175,55,0.4);">
-                    <h3 style="color:#d4af37;text-align:center;margin-bottom:12px;font-size:1em;">اختر الفئة للجولة الجديدة 🎯</h3>
+                <div style="background:rgba(12,28,60,0.95);border-radius:14px;padding:20px;max-width:380px;width:90%;border:1.5px solid rgba(145,124,255,0.4);">
+                    <h3 style="color:#ad98ff;text-align:center;margin-bottom:12px;font-size:1em;">اختر الفئة للجولة الجديدة 🎯</h3>
                     <div class="category-grid" id="categoryModalGrid">
                         <button class="category-btn-result" data-category="حيوانات">🦁 حيوانات</button>
                         <button class="category-btn-result" data-category="أكل">🍕 أكل</button>
@@ -1862,7 +1839,7 @@
             }
 
             if (impostorGuessCorrect) {
-                resultsDiv.innerHTML += '<p style="color: #d4af37; font-weight: 700; font-size: 18px; margin: 10px 0;">🎯 اللي برا السالفة خمّن الكلمة صح: <strong>' + round.impostorGuess + '</strong> - نقطة له!</p>';
+                resultsDiv.innerHTML += '<p style="color: #ad98ff; font-weight: 700; font-size: 18px; margin: 10px 0;">🎯 اللي برا السالفة خمّن الكلمة صح: <strong>' + round.impostorGuess + '</strong> - نقطة له!</p>';
             } else if (round.impostorGuess) {
                 resultsDiv.innerHTML += '<p style="color: #e74c3c; font-weight: 700; font-size: 18px; margin: 10px 0;">❌ اللي برا السالفة خمّن غلط: <strong>' + round.impostorGuess + '</strong> (الصحيحة: <strong>' + round.mainWord + '</strong>)</p>';
             }

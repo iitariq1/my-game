@@ -12,7 +12,7 @@
         
         body {
             font-family: 'Cairo', sans-serif;
-            background: #0a1a3a;
+            background: #090b1d;
             min-height: 100vh;
             padding: 10px;
             padding-bottom: 80px;
@@ -52,10 +52,10 @@
             background: rgba(10, 26, 58, 0.7);
             border-radius: 15px;
             margin-bottom: 15px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(145,124,255, 0.2);
         }
 
-        .header h1 { font-size: 1.4em; color: #0a1a3a; background: linear-gradient(135deg, #d4af37, #f5e6a3); padding: 6px 20px; border-radius: 10px; display: inline-block; }
+        .header h1 { font-size: 1.4em; color: #090b1d; background: linear-gradient(135deg, #ad98ff, #c9dfff); padding: 6px 20px; border-radius: 10px; display: inline-block; }
 
         .card {
             background: rgba(12, 28, 60, 0.85);
@@ -63,7 +63,7 @@
             padding: 15px;
             margin-bottom: 15px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            border: 1px solid rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(145,124,255, 0.15);
         }
 
         input, select {
@@ -83,8 +83,8 @@
             font-size: 14px;
             cursor: pointer;
             font-family: 'Cairo', sans-serif;
-            background: linear-gradient(135deg, #d4af37 0%, #b8941e 100%);
-            color: #0a1a3a;
+            background: linear-gradient(135deg, #ad98ff 0%, #718bff 100%);
+            color: #090b1d;
             font-weight: 700;
             margin: 3px;
             transition: all 0.2s;
@@ -112,7 +112,7 @@
 
         .player-card.forensic-card {
             background: linear-gradient(135deg, #2980b9, #3498db);
-            border: 2px solid #d4af37;
+            border: 2px solid #ad98ff;
         }
 
         .player-card.selected-suspect {
@@ -181,7 +181,7 @@
             border-radius: 6px;
             margin-top: 8px;
             font-size: 0.85em;
-            border-right: 3px solid #d4af37;
+            border-right: 3px solid #ad98ff;
         }
 
         /* بطاقة الدور */
@@ -400,7 +400,7 @@
             background: rgba(255,255,255,0.1);
         }
 
-        .sel-btn.selected { background: #c0392b; border: 2px solid #d4af37; }
+        .sel-btn.selected { background: #c0392b; border: 2px solid #ad98ff; }
 
         /* النتائج */
         .results-box {
@@ -427,9 +427,9 @@
         .room-code {
             font-size: 2.2em;
             font-weight: bold;
-            color: #0a1a3a;
+            color: #090b1d;
             letter-spacing: 6px;
-            background: linear-gradient(135deg, #d4af37, #f5e6a3);
+            background: linear-gradient(135deg, #ad98ff, #c9dfff);
             padding: 5px 20px;
             border-radius: 10px;
             display: inline-block;
@@ -444,7 +444,7 @@
             justify-content: space-between;
         }
 
-        .lobby-player.host { border-right: 3px solid #d4af37; }
+        .lobby-player.host { border-right: 3px solid #ad98ff; }
 
         .alert {
             padding: 12px;
@@ -472,7 +472,7 @@
             margin: 10px 0;
         }
 
-        .my-items h4 { font-size: 0.9em; color: #d4af37; margin-bottom: 6px; }
+        .my-items h4 { font-size: 0.9em; color: #ad98ff; margin-bottom: 6px; }
         
         .item-tag {
             display: inline-block;
@@ -548,7 +548,7 @@
             padding: 0 5px;
             font-family: 'Cairo', sans-serif;
             box-shadow: 0 2px 8px rgba(231, 76, 60, 0.6);
-            border: 2px solid #0a1a3a;
+            border: 2px solid #090b1d;
             animation: badgePop 0.3s cubic-bezier(0.36, 0.07, 0.19, 0.97);
         }
         .chat-badge.visible { display: flex; }
@@ -730,13 +730,13 @@
         .chat-msg.system-msg {
             align-self: center;
             max-width: 90%;
-            background: rgba(212, 175, 55, 0.12);
-            color: #d4af37;
+            background: rgba(145,124,255, 0.12);
+            color: #ad98ff;
             text-align: center;
             font-size: 0.78em;
             padding: 5px 16px;
             border-radius: 20px;
-            border: 1px solid rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(145,124,255, 0.15);
         }
 
         /* Same sender grouping */
@@ -858,13 +858,10 @@
             .chat-fab { bottom: 10px; }
         }
     </style>
-<!-- Code Protection -->
-<script>
-(function(){document.addEventListener('contextmenu',function(e){e.preventDefault();return false;});document.addEventListener('keydown',function(e){if(e.key==='F12')return e.preventDefault(),false;if(e.ctrlKey&&e.shiftKey&&['I','i','J','j','C','c'].includes(e.key))return e.preventDefault(),false;if(e.ctrlKey&&['u','U','s','S'].includes(e.key))return e.preventDefault(),false;});(function(){setInterval(function(){(function(){return false;})['constructor']('debugger')();},50);})();Object.defineProperty(window,'console',{get:function(){return{log:function(){},warn:function(){},error:function(){},info:function(){},debug:function(){},clear:function(){},dir:function(){},table:function(){},trace:function(){},assert:function(){},count:function(){},group:function(){},groupEnd:function(){},time:function(){},timeEnd:function(){}}}});document.addEventListener('dragstart',function(e){e.preventDefault();});document.addEventListener('copy',function(e){e.preventDefault();});document.addEventListener('cut',function(e){e.preventDefault();});})();
-</script>
-<style>*:not(input):not(textarea):not(button){-webkit-user-select:none!important;-moz-user-select:none!important;user-select:none!important;}</style>
-</head>
-<body>
+
+<link rel="stylesheet" href="../night.css">
+<link rel="icon" href="../logo.webp"></head>
+<body class="room detective">
 
     <!-- النجوم البيضاء -->
     <div class="stars-bg" id="starsBg"></div>
@@ -873,27 +870,23 @@
     <div class="container">
         <!-- الشاشة الرئيسية -->
         <div id="homeScreen" class="screen active">
-            <div class="header">
-                <p style="color:#d4af37;font-size:0.9em;margin-bottom:8px;">☪ رمضان كريم ☪</p>
-                <h1>🔍 المحقق المخادع 🔪</h1>
-            </div>
-            <div class="card">
-                <div style="background:rgba(0,0,0,0.3);padding:15px;border-radius:10px;margin-bottom:20px;border-right:4px solid #d4af37;">
+<section class="poster"><small>تحقيق واستنتاج</small><h1>المحقق المخادع</h1></section>
+<div class="card">
+                <details><summary>طريقة اللعب</summary><div style="background:rgba(0,0,0,0.3);padding:15px;border-radius:10px;margin-bottom:20px;border-right:4px solid #ad98ff;">
                     <p style="text-align:right;font-size:0.85em;line-height:1.8;color:#fff;">
-                        <strong style="color:#d4af37;">📖 كيف تلعب:</strong><br><br>
                         حدثت جريمة قتل، وهناك قاتل بين المحققين. يحتاج المحققون الحقيقيون إلى اكتشاف القاتل وأداة الجريمة والدليل. 
-                        يمكن التقدم في التحقيق عن طريق الطبيب الشرعي للمساعدة في كشف القاتل.<br><br>
-                        يوجد شاهد يعرف القاتل، ومهمته مساعدة المحققين في لفت الانتباه للقاتل من خلال تحرياته حول أداة الجريمة والدليل.<br><br>
-                        <strong style="color:#3498db;">👥 ملاحظة:</strong> إذا كان عدد اللاعبين 7 أو أكثر، يُضاف دور الشريك الذي يساعد القاتل!<br><br>
+                        يمكن التقدم في التحقيق عن طريق الطبيب الشرعي للمساعدة في كشف القاتل.<br>
+                        يوجد شاهد يعرف القاتل، ومهمته مساعدة المحققين في لفت الانتباه للقاتل من خلال تحرياته حول أداة الجريمة والدليل.<br>
+                        <strong style="color:#3498db;">👥 ملاحظة:</strong> إذا كان عدد اللاعبين 7 أو أكثر، يُضاف دور الشريك الذي يساعد القاتل!<br>
                         <strong style="color:#e74c3c;">⚠️ تنبيه:</strong> في حال اكتشف القاتل هوية الشاهد، ينتصر القاتل ويخسر المحققون!
                     </p>
-                </div>
-                <button onclick="showScreen('createRoomScreen')" class="btn-full">🏠 إنشاء غرفة</button>
-                <button onclick="showScreen('joinRoomScreen')" class="btn-full btn-secondary">🚪 انضمام (بالكود)</button>
-                <div style="text-align:center;margin:8px 0;color:#d4af37;font-size:0.8em;">── أو ──</div>
-                <button onclick="showScreen('publicRoomsScreen');loadPublicRoomsDetective()" class="btn-full btn-success">🌐 رومات عامة</button>
-                <button onclick="quickJoinDetective()" class="btn-full" id="quickJoinBtnDet" style="background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;">⚡ انضمام سريع</button>
-                <button class="btn-full btn-secondary" onclick="window.location.href='../index.html'"> 🚪 العودة لقائمة الالعاب </button>
+                </div></details>
+                <button onclick="showScreen('createRoomScreen')" class="btn-full">إنشاء غرفة</button>
+                <button onclick="showScreen('joinRoomScreen')" class="btn-full btn-secondary">انضمام (بالكود)</button>
+                <div style="text-align:center;margin:8px 0;color:#ad98ff;font-size:0.8em;">── أو ──</div>
+                <button onclick="showScreen('publicRoomsScreen');loadPublicRoomsDetective()" class="btn-full btn-success">الغرف العامة</button>
+                <button onclick="quickJoinDetective()" class="btn-full" id="quickJoinBtnDet" style="background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;">انضمام سريع</button>
+                <button class="btn-full btn-secondary" onclick="window.location.href='../index.html'"> العودة لقائمة الالعاب </button>
             </div>
         </div>
 
@@ -1281,7 +1274,7 @@
                     card.className = 'lobby-player';
                     card.style.cursor = 'pointer';
                     card.style.transition = 'all 0.2s';
-                    card.innerHTML = '<div><span style="color:#d4af37;font-weight:700;">🎮 ' + (info.hostName||'مضيف') + '</span><br><span style="font-size:0.8em;color:#999;">الكود: ' + code + ' · الحد: ' + (info.maxPlayers||'?') + '</span></div><span style="color:#2ecc71;font-weight:700;">👥 ' + pc + ' ←</span>';
+                    card.innerHTML = '<div><span style="color:#ad98ff;font-weight:700;">🎮 ' + (info.hostName||'مضيف') + '</span><br><span style="font-size:0.8em;color:#999;">الكود: ' + code + ' · الحد: ' + (info.maxPlayers||'?') + '</span></div><span style="color:#2ecc71;font-weight:700;">👥 ' + pc + ' ←</span>';
                     card.setAttribute('data-code', code);
                     card.addEventListener('click', function() { joinPublicDetective(this.getAttribute('data-code')); });
                     listEl.appendChild(card);
@@ -1586,7 +1579,7 @@
                 
                 var isMe = player.id === game.oderId;
                 html += '<div style="margin-bottom:10px;padding:10px;background:' + (isMe ? 'rgba(231,76,60,0.2)' : 'rgba(255,255,255,0.08)') + ';border-radius:8px;' + (isMe ? 'border:2px solid #e74c3c;' : 'border:1px solid rgba(255,255,255,0.1);') + '">';
-                html += '<strong style="color:' + (isMe ? '#e74c3c' : '#d4af37') + ';font-size:0.95em;display:block;margin-bottom:6px;">' + player.name + (isMe ? ' (أنت)' : '') + '</strong>';
+                html += '<strong style="color:' + (isMe ? '#e74c3c' : '#ad98ff') + ';font-size:0.95em;display:block;margin-bottom:6px;">' + player.name + (isMe ? ' (أنت)' : '') + '</strong>';
                 
                 html += '<div style="margin-bottom:6px;">';
                 html += '<span style="color:#e74c3c;font-size:0.8em;">⚔️ الأسلحة: </span>';
