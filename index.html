@@ -184,6 +184,11 @@
             );
         }
 
+        .card-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 40%; transition:transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+        .game-card:hover .card-art { transform:scale(1.06); }
+        .game-card.flip7-card .card-overlay,
+        .game-card.flip7-card:hover .card-overlay { background:linear-gradient(to top, rgba(8,16,32,0.94) 0%, rgba(8,16,32,0.72) 26%, rgba(8,16,32,0.12) 68%, rgba(8,16,32,0.03) 100%); }
+        .flip7-card .card-content { justify-content:flex-end; }
         .card-border {
             position: absolute;
             inset: 0;
@@ -388,7 +393,7 @@
             </div>
 
 
-                <div class="game-card" onclick="playGame('flip7')"><div class="card-bg" style="background-image: radial-gradient(circle at 22% 28%, #65d1ca 0, transparent 35%), linear-gradient(130deg, #164b57, #101a32 78%);"></div><div class="card-overlay"></div><div class="card-border"></div><div class="card-content"><h2 class="game-title">فليب 7</h2><p class="game-description">اجمع النقاط بحذر… ورقة واحدة قد تقلب الجولة!</p></div><div class="play-hint"></div></div>
+                <div class="game-card flip7-card" onclick="playGame('flip7')"><img class="card-art" src="flip7-box.jpg" alt="علبة لعبة فليب 7"><div class="card-overlay"></div><div class="card-border"></div><div class="card-content"><h2 class="game-title">فليب 7</h2><p class="game-description">اجمع النقاط بحذر… ورقة واحدة قد تقلب الجولة!</p></div><div class="play-hint"></div></div>
 
                 <div class="game-card" onclick="playGame('mdqsh')"><div class="card-bg" style="background-image: radial-gradient(circle at 78% 24%, #d5a552 0, transparent 34%), linear-gradient(130deg, #57412a, #111a2e 78%);"></div><div class="card-overlay"></div><div class="card-border"></div><div class="card-content"><h2 class="game-title">مداقش</h2><p class="game-description">بلوت ومزايدة وتحدّي في جلسة الورق.</p></div><div class="play-hint"></div></div>
 
