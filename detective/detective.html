@@ -860,8 +860,37 @@
     </style>
 
 <link rel="stylesheet" href="../night.css">
-<link rel="icon" href="../logo.webp"></head>
+<link rel="icon" href="../logo.webp">
+<style>
+    .prop { display:inline-grid; vertical-align:middle; width:min(15vw,74px); text-align:center; gap:4px; font-size:12px; line-height:1.4; white-space:normal; color:#fff; }
+    .prop img { width:100%; aspect-ratio:1; border-radius:8px; }
+    .detective :is(.item-tag,.item-btn,.sel-btn) { padding:3px; margin:0; border-radius:10px; vertical-align:top; }
+    .detective :is(.item-btn,.sel-btn).selected { outline:2px solid #ffe196; }
+    .detective dialog { margin:auto; padding:12px; background:#10152b; border:1px solid #434b76; color:white; border-radius:20px; max-height:86dvh; }
+    .detective dialog::backdrop { background:#020412cf; }
+    #catalog { width:min(94vw,680px); padding-top:0; overscroll-behavior:contain; }
+    #catalog header { position:sticky; top:0; z-index:1; display:flex; gap:6px; background:#10152b; padding:12px 0; }
+    .detective dialog button { background:#202947; padding:6px; border-radius:12px; color:white; margin:0; }
+    #catalog header button { flex:1; min-height:44px; font-size:15px; }
+    #catalog header [aria-pressed=true] { background:linear-gradient(110deg,#7343ce,#315de2); }
+    #catalogGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(28%,114px),1fr)); gap:8px; }
+    dialog .prop { width:100%; font-size:14px; }
+    #closeup .prop { width:min(72vw,320px); display:grid; font-size:20px; margin-bottom:12px; }
+    #closeup small { color:#ccc5ff; }
+</style>
+</head>
 <body class="room detective">
+    <dialog id="catalog" aria-label="معاينة الأسلحة والأدلة">
+        <header>
+            <button onclick="showCatalog(WEAPONS)">الأسلحة</button>
+            <button onclick="showCatalog(EVIDENCE)">الأدلة</button>
+            <button onclick="this.closest('dialog').close()">إغلاق</button>
+        </header>
+        <div id="catalogGrid"></div>
+    </dialog>
+    <dialog id="closeup" aria-label="تكبير الصورة">
+        <button onclick="this.closest('dialog').close()"></button>
+    </dialog>
 
     <!-- النجوم البيضاء -->
     <div class="stars-bg" id="starsBg"></div>
@@ -882,6 +911,7 @@
                     </p>
                 </div></details>
                 <button onclick="showScreen('createRoomScreen')" class="btn-full">إنشاء غرفة</button>
+                <button onclick="showCatalog(WEAPONS)" class="btn-full btn-secondary">معاينة الأسلحة والأدلة</button>
                 <button onclick="showScreen('joinRoomScreen')" class="btn-full btn-secondary">انضمام (بالكود)</button>
                 <div style="text-align:center;margin:8px 0;color:#ad98ff;font-size:0.8em;">── أو ──</div>
                 <button onclick="showScreen('publicRoomsScreen');loadPublicRoomsDetective()" class="btn-full btn-success">الغرف العامة</button>
@@ -1090,6 +1120,35 @@
 
         var WEAPONS = ['🔫 مسدس','🔪 سكين','🪓 فأس','🔨 مطرقة','🪢 حبل','☠️ سم','💉 حقنة','⚡ صاعق كهربائي','🔥 نار','🧊 ثلج حاد','⚔️ سيف','🗡️ خنجر','🏹 قوس وسهم','⛓️ سلسلة حديد','🔧 مفتاح ربط','🪛 مفك براغي','🔩 قضيب معدني','🪨 حجر صلب','🍳 مقلاة','🏏 عصا خشبية','⚾ مضرب بيسبول','✂️ مقص','🪚 منشار','🧯 مطفأة حريق','🪠 شفاط','🪝 خطاف','🛠️ أداة حادة','🪜 سلم معدني','🪑 كرسي','🛏️ لوح سرير','🧱 طوبة','🧨 متفجرات','💣 قنبلة','🪓 بلطة','🗜️ ملزمة','🔗 قيد حديدي','📎 مشبك معدني','🧲 مغناطيس قوي','🪞 مرآة مكسورة','🧹 عصا مكنسة','🪥 فرشاة حادة','🪒 موس حلاقة','🪫 بطارية محترقة','📌 دبوس كبير','🖊️ قلم معدني','🖋️ قلم حبر ثقيل','🧴 زجاجة كيميائية','🪔 مصباح زيت','🧂 ملح سام','🍾 زجاجة مكسورة','🥄 ملعقة حديد','🍴 شوكة حادة','🫙 مرطبان زجاج','📏 مسطرة معدنية','📐 زاوية حديد','🪪 بطاقة معدنية','📀 قرص حاد','💿 قرص مدمج','🧠 جهاز نفسي','🩸 مادة بيولوجية','🪟 زجاج نافذة','🧳 حقيبة ثقيلة','🪙 عملة معدنية','🛎️ جرس معدني','🪓 فأس جليد','🛠️ كماشة','🪝 سنارة','🧷 دبوس أمان','📡 جهاز صعق','🔋 بطارية متفجرة','🪫 شاحن كهربائي','📦 صندوق حديد','🪵 لوح خشبي','🧯 غاز خانق','🪬 حجر غامض','🧿 خرزة زرقاء صلبة','🧼 قالب صلب','🪶 ريشة مسمومة','🧵 خيط فولاذ','🪡 إبرة خياطة','🛢️ برميل زيت','🪤 فخ حديدي','🛑 حاجز معدني','📦 طرد مشبوه','🧪 مادة مختبرية','🩺 أداة طبية','🧠 جهاز صدمات','🪠 أداة ضغط','🧱 بلاطة إسمنت','🛠️ أداة صناعية','🐕‍🦺 كلب مسعور','🐝 نحلة قاتلة','🐅 مخلب نمر'];
         var EVIDENCE = ['👣 أثر أقدام','🩸 بقعة دم','💇 شعرة','👆 بصمة إصبع','🧵 قطعة قماش','📱 هاتف محمول','🔑 مفتاح','💍 خاتم','🎫 تذكرة','📝 رسالة مكتوبة','🧤 قفاز','👓 نظارة','⌚ ساعة يد','🎭 قناع','🧪 عينة كيميائية','📷 صورة فوتوغرافية','💳 بطاقة بنكية','🗝️ مفتاح قديم','📜 وثيقة رسمية','💊 حبوب دواء','🎵 تسجيل صوتي','📧 بريد إلكتروني','🖊️ قلم','👟 حذاء','🧢 قبعة','👕 قميص','👖 بنطال','👔 ربطة عنق','👗 فستان','👞 حذاء رسمي','🧦 جورب','🎒 حقيبة ظهر','👜 حقيبة يد','🧳 حقيبة سفر','📦 صندوق','📂 ملف','📁 مجلد','📎 مشبك ورق','🧷 دبوس أمان','📌 دبوس','🪪 بطاقة هوية','📄 عقد','📑 مستند ممزق','🗒️ ملاحظة','🧾 إيصال','📊 تقرير','📈 سجل بيانات','📉 كشف حساب','🖼️ لوحة','🪞 مرآة','🪟 زجاج مكسور','🚪 مقبض باب','🪑 كرسي','🛋️ أريكة','🛏️ سرير','🧸 دمية','🪀 لعبة','🎮 جهاز ألعاب','📀 قرص مدمج','💿 قرص بيانات','📼 شريط فيديو','📡 جهاز إرسال','🔌 قابس كهرباء','🔋 بطارية','💡 مصباح','🕯️ شمعة','🪔 مصباح زيتي','🧴 زجاجة','🧂 ملح','🍾 زجاجة مكسورة','🥃 كأس','☕ فنجان قهوة','🍽️ طبق','🥄 ملعقة','🍴 شوكة','🔪 سكين مطبخ','🧠 تقرير نفسي','🩺 تقرير طبي','📋 سجل ملاحظات','🧭 بوصلة','🗺️ خريطة','📍 دبوس موقع','⏱️ مؤقت','⏰ منبه','📹 تسجيل فيديو','🧪 أنبوب اختبار','🧫 عينة بيولوجية','🧬 حمض نووي','🪙 عملة معدنية','🛎️ جرس','🔔 منبه يدوي','🧿 خرزة','🪬 تميمة','🌲 اغصن شجرة','🍃 أوراق شجر عالقة','🪵 قطعة خشب مكسورة'];
+
+        // Keep the original room values for comparisons with existing players.
+        function itemPhoto(value, group) {
+            if (!group.includes(value)) return '—';
+            const folder = group === WEAPONS ? 'weapons' : 'evidence';
+            const name = value.slice(value.indexOf(' ') + 1);
+            return `<span class="prop"><img loading="lazy" alt="" src="${folder}/${name}.webp">${name}</span>`;
+        }
+
+        function showCatalog(group) {
+            const dialog = document.getElementById('catalog');
+            const grid = document.getElementById('catalogGrid');
+            const tabs = dialog.querySelectorAll('header button');
+            tabs[0].setAttribute('aria-pressed', group === WEAPONS);
+            tabs[1].setAttribute('aria-pressed', group === EVIDENCE);
+            grid.replaceChildren();
+            group.forEach(value => {
+                const card = document.createElement('button');
+                card.innerHTML = itemPhoto(value, group);
+                card.onclick = () => {
+                    const detail = document.getElementById('closeup');
+                    detail.querySelector('button').innerHTML = itemPhoto(value, group) + '<small>إغلاق</small>';
+                    detail.showModal();
+                };
+                grid.appendChild(card);
+            });
+            if (!dialog.open) dialog.showModal();
+            dialog.scrollTop = 0;
+        }
 
         var CLUE_CARDS = [
             { title: '💀 سبب الوفاة', options: ['اختناق', 'إصابة بالغة', 'نزيف', 'مرض', 'تسمم', 'حادث'], fixed: true },
@@ -1584,14 +1643,14 @@
                 html += '<div style="margin-bottom:6px;">';
                 html += '<span style="color:#e74c3c;font-size:0.8em;">⚔️ الأسلحة: </span>';
                 player.weapons.forEach(function(w) {
-                    html += '<span class="item-tag" style="background:rgba(231,76,60,0.25);font-size:0.75em;">' + w + '</span>';
+                    html += '<span class="item-tag" style="background:rgba(231,76,60,0.25);font-size:0.75em;">' + itemPhoto(w, WEAPONS) + '</span>';
                 });
                 html += '</div>';
                 
                 html += '<div>';
                 html += '<span style="color:#3498db;font-size:0.8em;">🔍 الأدلة: </span>';
                 player.evidence.forEach(function(e) {
-                    html += '<span class="item-tag" style="background:rgba(52,152,219,0.25);font-size:0.75em;">' + e + '</span>';
+                    html += '<span class="item-tag" style="background:rgba(52,152,219,0.25);font-size:0.75em;">' + itemPhoto(e, EVIDENCE) + '</span>';
                 });
                 html += '</div>';
                 
@@ -1636,8 +1695,8 @@
                 sec.classList.remove('hidden');
                 var html = '<p>🔪 القاتل: <strong>' + game.murderer + '</strong></p>';
                 if (game.weapon) {
-                    html += '<p>⚔️ السلاح: <strong>' + game.weapon + '</strong></p>';
-                    html += '<p>🔍 الدليل: <strong>' + game.evidence + '</strong></p>';
+                    html += '<p>⚔️ السلاح: <strong>' + itemPhoto(game.weapon, WEAPONS) + '</strong></p>';
+                    html += '<p>🔍 الدليل: <strong>' + itemPhoto(game.evidence, EVIDENCE) + '</strong></p>';
                 }
                 sec.innerHTML = html;
             } else if (p.role === 'witness') {
@@ -1667,8 +1726,8 @@
                 var isMe = player.id === game.oderId;
                 var itemHtml = '<div style="margin-bottom:8px;padding:6px;background:rgba(255,255,255,0.1);border-radius:5px;' + (isMe ? 'border:2px solid #e74c3c;' : '') + '">';
                 itemHtml += '<strong style="color:' + (isMe ? '#e74c3c' : '#fff') + ';font-size:0.9em;">' + player.name + (isMe ? ' (أنت)' : '') + '</strong><br>';
-                itemHtml += '<span style="font-size:0.8em;color:#e74c3c;">⚔️ ' + player.weapons.join(' | ') + '</span><br>';
-                itemHtml += '<span style="font-size:0.8em;color:#3498db;">🔍 ' + player.evidence.join(' | ') + '</span>';
+                itemHtml += '<span style="font-size:0.8em;color:#e74c3c;">⚔️ ' + player.weapons.map(value => itemPhoto(value, WEAPONS)).join('') + '</span><br>';
+                itemHtml += '<span style="font-size:0.8em;color:#3498db;">🔍 ' + player.evidence.map(value => itemPhoto(value, EVIDENCE)).join('') + '</span>';
                 itemHtml += '</div>';
                 allDiv.innerHTML += itemHtml;
             });
@@ -1681,7 +1740,7 @@
             p.weapons.forEach(function(w) {
                 var btn = document.createElement('button');
                 btn.className = 'sel-btn';
-                btn.textContent = w;
+                btn.innerHTML = itemPhoto(w, WEAPONS);
                 btn.onclick = function() { selectMurder('w', w, btn); };
                 wDiv.appendChild(btn);
             });
@@ -1689,7 +1748,7 @@
             p.evidence.forEach(function(e) {
                 var btn = document.createElement('button');
                 btn.className = 'sel-btn';
-                btn.textContent = e;
+                btn.innerHTML = itemPhoto(e, EVIDENCE);
                 btn.onclick = function() { selectMurder('e', e, btn); };
                 eDiv.appendChild(btn);
             });
@@ -1731,9 +1790,9 @@
                 items.classList.remove('hidden');
                 var html = '<h4>🎒 أدواتي:</h4>';
                 html += '<div>⚔️ ';
-                me.weapons.forEach(function(w) { html += '<span class="item-tag">' + w + '</span>'; });
+                me.weapons.forEach(function(w) { html += '<span class="item-tag">' + itemPhoto(w, WEAPONS) + '</span>'; });
                 html += '</div><div style="margin-top:5px;">🔍 ';
-                me.evidence.forEach(function(e) { html += '<span class="item-tag">' + e + '</span>'; });
+                me.evidence.forEach(function(e) { html += '<span class="item-tag">' + itemPhoto(e, EVIDENCE) + '</span>'; });
                 html += '</div>';
                 items.innerHTML = html;
             }
@@ -1742,8 +1801,8 @@
                 var sec = document.getElementById('secretInfo');
                 sec.classList.remove('hidden');
                 sec.innerHTML = '<p>🔪 القاتل: <strong>' + game.murderer + '</strong></p>' +
-                    '<p>⚔️ السلاح: <strong>' + game.weapon + '</strong></p>' +
-                    '<p>🔍 الدليل: <strong>' + game.evidence + '</strong></p>';
+                    '<p>⚔️ السلاح: <strong>' + itemPhoto(game.weapon, WEAPONS) + '</strong></p>' +
+                    '<p>🔍 الدليل: <strong>' + itemPhoto(game.evidence, EVIDENCE) + '</strong></p>';
             }
 
             document.getElementById('playersSection').classList.remove('hidden');
@@ -1762,8 +1821,8 @@
                     document.getElementById('fAccompliceRow').style.display = 'none';
                 }
                 document.getElementById('fWitness').textContent = game.witness;
-                document.getElementById('fWeapon').textContent = game.weapon;
-                document.getElementById('fEvidence').textContent = game.evidence;
+                document.getElementById('fWeapon').innerHTML = itemPhoto(game.weapon, WEAPONS);
+                document.getElementById('fEvidence').innerHTML = itemPhoto(game.evidence, EVIDENCE);
                 renderForensicCards();
             }
         }
@@ -2010,7 +2069,7 @@
                 alertDiv.style.marginBottom = '15px';
                 var alertHtml = '<h4>⚠️ تم التصويت عليك!</h4>';
                 votesOnMe.forEach(function(v) {
-                    alertHtml += '<p>🗳️ <strong>' + v.voter + '</strong> يتهمك بـ: ' + v.weapon + ' و ' + v.evidence + '</p>';
+                    alertHtml += '<p>🗳️ <strong>' + v.voter + '</strong> يتهمك بـ: ' + itemPhoto(v.weapon, WEAPONS) + ' و ' + itemPhoto(v.evidence, EVIDENCE) + '</p>';
                 });
                 alertDiv.innerHTML = alertHtml;
                 container.appendChild(alertDiv);
@@ -2051,9 +2110,9 @@
                 p.weapons.forEach(function(w) {
                     var sel = selectedSuspect === p.id && selectedSuspectWeapon === w;
                     if (!hasVoted && game.role !== 'forensic' && selectedSuspect === p.id) {
-                        html += '<button class="item-btn weapon' + (sel ? ' selected' : '') + '" onclick="selectVoteItem(\'' + p.id + '\',\'w\',\'' + w + '\')">' + w + '</button>';
+                        html += '<button class="item-btn weapon' + (sel ? ' selected' : '') + '" onclick="selectVoteItem(\'' + p.id + '\',\'w\',\'' + w + '\')">' + itemPhoto(w, WEAPONS) + '</button>';
                     } else {
-                        html += '<span class="item-btn weapon" style="cursor:default;' + (selectedSuspect !== p.id ? 'opacity:0.7;' : '') + '">' + w + '</span>';
+                        html += '<span class="item-btn weapon" style="cursor:default;' + (selectedSuspect !== p.id ? 'opacity:0.7;' : '') + '">' + itemPhoto(w, WEAPONS) + '</span>';
                     }
                 });
                 html += '</div>';
@@ -2063,9 +2122,9 @@
                 p.evidence.forEach(function(e) {
                     var sel = selectedSuspect === p.id && selectedSuspectEvidence === e;
                     if (!hasVoted && game.role !== 'forensic' && selectedSuspect === p.id) {
-                        html += '<button class="item-btn evidence' + (sel ? ' selected' : '') + '" onclick="selectVoteItem(\'' + p.id + '\',\'e\',\'' + e + '\')">' + e + '</button>';
+                        html += '<button class="item-btn evidence' + (sel ? ' selected' : '') + '" onclick="selectVoteItem(\'' + p.id + '\',\'e\',\'' + e + '\')">' + itemPhoto(e, EVIDENCE) + '</button>';
                     } else {
-                        html += '<span class="item-btn evidence" style="cursor:default;' + (selectedSuspect !== p.id ? 'opacity:0.7;' : '') + '">' + e + '</span>';
+                        html += '<span class="item-btn evidence" style="cursor:default;' + (selectedSuspect !== p.id ? 'opacity:0.7;' : '') + '">' + itemPhoto(e, EVIDENCE) + '</span>';
                     }
                 });
                 html += '</div>';
@@ -2083,7 +2142,7 @@
                 var votesOn = game.votes.filter(function(v) { return v.suspect === p.name; });
                 if (votesOn.length > 0) {
                     votesOn.forEach(function(v) {
-                        html += '<div class="vote-info">🗳️ <strong>' + v.voter + '</strong> يتهم بـ: ' + v.weapon + ' و ' + v.evidence + '</div>';
+                        html += '<div class="vote-info">🗳️ <strong>' + v.voter + '</strong> يتهم بـ: ' + itemPhoto(v.weapon, WEAPONS) + ' و ' + itemPhoto(v.evidence, EVIDENCE) + '</div>';
                     });
                 }
 
@@ -2208,8 +2267,8 @@
             html += '<p><strong>' + (game.correctVoter || 'محقق') + '</strong> اكتشف الحقيقة!</p>';
             html += '<div class="truth-reveal">';
             html += '<p>🔪 القاتل: <strong>' + game.murderer + '</strong></p>';
-            html += '<p>⚔️ السلاح: <strong>' + game.weapon + '</strong></p>';
-            html += '<p>🔍 الدليل: <strong>' + game.evidence + '</strong></p>';
+            html += '<p>⚔️ السلاح: <strong>' + itemPhoto(game.weapon, WEAPONS) + '</strong></p>';
+            html += '<p>🔍 الدليل: <strong>' + itemPhoto(game.evidence, EVIDENCE) + '</strong></p>';
             html += '</div>';
 
             box.innerHTML = html;
@@ -2293,8 +2352,8 @@
             html += '<p>👁️ الشاهد: <strong>' + game.witness + '</strong></p>';
             html += '<p>🔬 الطبيب: <strong>' + game.forensic + '</strong></p>';
             html += '<hr style="margin:10px 0;border-color:rgba(255,255,255,0.2);">';
-            html += '<p>⚔️ السلاح: <strong>' + game.weapon + '</strong></p>';
-            html += '<p>🔍 الدليل: <strong>' + game.evidence + '</strong></p>';
+            html += '<p>⚔️ السلاح: <strong>' + itemPhoto(game.weapon, WEAPONS) + '</strong></p>';
+            html += '<p>🔍 الدليل: <strong>' + itemPhoto(game.evidence, EVIDENCE) + '</strong></p>';
             if (game.witnessGuess) {
                 html += '<hr style="margin:10px 0;border-color:rgba(255,255,255,0.2);">';
                 html += '<p>🎯 تخمين القاتل: <strong>' + game.witnessGuess + '</strong> ' + 
