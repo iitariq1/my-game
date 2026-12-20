@@ -21,3 +21,6 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .room details{margin:0 0 10px;text-align:right}.room summary{cursor:pointer;padding:11px;color:#c0b4ff;font-weight:bold}.room summary::marker{color:#90b7ff}
 @media(hover:hover){.room button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.2)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+.portal-return{position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:10000;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 14px;border:1px solid #a897ff66;border-radius:14px;background:#10142beF;color:#f6f5ff;text-decoration:none;font-size:14px;font-weight:800;box-shadow:0 8px 24px #03041477;backdrop-filter:blur(12px)}
+.portal-return:focus-visible{outline:3px solid #7dbeff;outline-offset:3px}
+@media(hover:hover){.portal-return:hover{transform:translateY(-2px);background:#28204e;box-shadow:0 10px 28px #35218277}}
