@@ -168,12 +168,11 @@
         .item-btn.selected { background: #e74c3c !important; }
 
         .vote-btn {
-            display: none;
+            display: block;
             margin-top: 10px;
             width: 100%;
         }
 
-        .player-card.ready-vote .vote-btn { display: block; }
 
         .vote-info {
             background: rgba(0,0,0,0.3);
@@ -878,6 +877,7 @@
     #closeup .prop { width:min(72vw,320px); display:grid; font-size:20px; margin-bottom:12px; }
     #closeup small { color:#ccc5ff; }
 </style>
+<link rel="stylesheet" href="case.css">
 </head>
 <body class="room detective">
     <dialog id="catalog" aria-label="معاينة الأسلحة والأدلة">
@@ -899,31 +899,40 @@
     <div class="container">
         <!-- الشاشة الرئيسية -->
         <div id="homeScreen" class="screen active">
-<section class="poster"><small>تحقيق واستنتاج</small><h1>المحقق المخادع</h1></section>
-<div class="card">
-                <details><summary>طريقة اللعب</summary><div style="background:rgba(0,0,0,0.3);padding:15px;border-radius:10px;margin-bottom:20px;border-right:4px solid #ad98ff;">
-                    <p style="text-align:right;font-size:0.85em;line-height:1.8;color:#fff;">
-                        حدثت جريمة قتل، وهناك قاتل بين المحققين. يحتاج المحققون الحقيقيون إلى اكتشاف القاتل وأداة الجريمة والدليل. 
-                        يمكن التقدم في التحقيق عن طريق الطبيب الشرعي للمساعدة في كشف القاتل.<br>
-                        يوجد شاهد يعرف القاتل، ومهمته مساعدة المحققين في لفت الانتباه للقاتل من خلال تحرياته حول أداة الجريمة والدليل.<br>
-                        <strong style="color:#3498db;">👥 ملاحظة:</strong> إذا كان عدد اللاعبين 7 أو أكثر، يُضاف دور الشريك الذي يساعد القاتل!<br>
-                        <strong style="color:#e74c3c;">⚠️ تنبيه:</strong> في حال اكتشف القاتل هوية الشاهد، ينتصر القاتل ويخسر المحققون!
-                    </p>
-                </div></details>
-                <button onclick="showScreen('createRoomScreen')" class="btn-full">إنشاء غرفة</button>
-                <button onclick="showCatalog(WEAPONS)" class="btn-full btn-secondary">معاينة الأسلحة والأدلة</button>
-                <button onclick="showScreen('joinRoomScreen')" class="btn-full btn-secondary">انضمام (بالكود)</button>
-                <div style="text-align:center;margin:8px 0;color:#ad98ff;font-size:0.8em;">── أو ──</div>
-                <button onclick="showScreen('publicRoomsScreen');loadPublicRoomsDetective()" class="btn-full btn-success">الغرف العامة</button>
-                <button onclick="quickJoinDetective()" class="btn-full" id="quickJoinBtnDet" style="background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;">انضمام سريع</button>
-                <button class="btn-full btn-secondary" onclick="window.location.href='https://m7qqmkadee.com/'"> العودة لقائمة الالعاب </button>
+            <nav><a href="https://m7qqmkadee.com/">→ قائمة الألعاب</a><span>تحقيق واستنتاج</span></nav>
+            <section class="cover">
+                <small>٤ – ١٢ لاعبًا</small>
+                <h1>المحقق<br><em>المخادع</em></h1>
+            </section>
+            <div class="actions">
+                <button onclick="showScreen('createRoomScreen')"><b>＋</b> إنشاء غرفة</button>
+                <button onclick="showScreen('joinRoomScreen')"><b>⌗</b> دخول برمز</button>
             </div>
+            <div class="match">
+                <button onclick="showScreen('publicRoomsScreen');loadPublicRoomsDetective()">الغرف العامة</button>
+                <button onclick="quickJoinDetective()" id="quickJoinBtnDet">انضمام سريع</button>
+            </div>
+            <button class="archive" onclick="showCatalog(WEAPONS)">
+                <span>معاينة الأسلحة والأدلة<small>١٨٩ بطاقة • اضغط للتصفّح</small></span>
+                <span class="samples"><img src="weapons/مسدس.webp" alt=""><img src="evidence/مفتاح.webp" alt=""><img src="evidence/ساعة يد.webp" alt=""></span>
+            </button>
+            <details>
+                <summary>طريقة اللعب</summary>
+                <ol>
+                    <li>ادخل الغرفة من جوالك واطّلع على دورك بسرية.</li>
+                    <li>يختار القاتل سلاحًا ودليلًا من بطاقاته. يظهر الشريك عند وجود ٧ لاعبين أو أكثر.</li>
+                    <li>راجع تلميحات الطبيب الشرعي وناقشها مع اللاعبين. يساعد الشاهد المحققين دون كشف هويته.</li>
+                    <li>لك اتهام واحد. اختر سلاحًا ودليلًا من بطاقة نفس اللاعب ثم أكّد اتهامك.</li>
+                    <li>إذا صحّ الاتهام، يستطيع القاتل الفوز بكشف الشاهد.</li>
+                </ol>
+            </details>
         </div>
 
         <!-- شاشة الرومات العامة -->
         <div id="publicRoomsScreen" class="screen">
-            <div class="header"><h1>🌐 رومات عامة</h1></div>
+            <div class="header"><h1>الغرف العامة</h1></div>
             <div class="card">
+                <label for="publicJoinNameDet">اسمك في اللعبة</label>
                 <input type="text" id="publicJoinNameDet" placeholder="اسمك للانضمام" maxlength="12">
                 <div id="publicRoomsListDet" style="margin:10px 0;">
                     <div class="alert alert-info" style="text-align:center;">⏳ جاري البحث...</div>
@@ -932,7 +941,7 @@
                     <p>😕 لا توجد رومات عامة حالياً</p>
                 </div>
                 <button onclick="loadPublicRoomsDetective()" class="btn-full btn-secondary">🔄 تحديث</button>
-                <button onclick="showScreen('homeScreen')" class="btn-full btn-secondary">🔙 رجوع</button>
+                <button onclick="showScreen('homeScreen')" class="btn-full btn-secondary">رجوع</button>
             </div>
         </div>
 
@@ -940,11 +949,13 @@
         <div id="createRoomScreen" class="screen">
             <div class="header"><h1>إنشاء غرفة</h1></div>
             <div class="card">
+                <label for="hostName">اسمك في اللعبة</label>
                 <input type="text" id="hostName" placeholder="اسمك" maxlength="12">
-                <div style="display:flex;gap:5px;margin:8px 0;">
-                    <button id="detRoomPublic" onclick="detIsPublic=true;this.style.opacity='1';document.getElementById('detRoomPrivate').style.opacity='0.5'" class="btn-full btn-success" style="flex:1;opacity:0.5;">🌐 عامة</button>
-                    <button id="detRoomPrivate" onclick="detIsPublic=false;this.style.opacity='1';document.getElementById('detRoomPublic').style.opacity='0.5'" class="btn-full btn-secondary" style="flex:1;">🔒 خاصة</button>
-                </div>
+                <fieldset><legend>من يقدر ينضم؟</legend>
+                    <label><input type="radio" name="access" checked onchange="detIsPublic=false"> خاصة برمز</label>
+                    <label><input type="radio" name="access" onchange="detIsPublic=true"> عامة للجميع</label>
+                </fieldset>
+                <label for="playerCount">عدد اللاعبين</label>
                 <select id="playerCount">
                     <option value="4">4 لاعبين</option>
                     <option value="5">5 لاعبين</option>
@@ -956,17 +967,19 @@
                     <option value="11">11 لاعب</option>
                     <option value="12">12 لاعب</option>
                 </select>
-                <button onclick="createRoom()" class="btn-full btn-success">إنشاء</button>
+                <button onclick="createRoom()" class="btn-full btn-success">إنشاء الغرفة</button>
                 <button onclick="showScreen('homeScreen')" class="btn-full btn-secondary">رجوع</button>
             </div>
         </div>
 
         <!-- الانضمام -->
         <div id="joinRoomScreen" class="screen">
-            <div class="header"><h1>انضمام</h1></div>
+            <div class="header"><h1>دخول برمز</h1></div>
             <div class="card">
+                <label for="playerName">اسمك في اللعبة</label>
                 <input type="text" id="playerName" placeholder="اسمك" maxlength="12">
-                <input type="text" id="roomCodeInput" placeholder="رمز الغرفة" maxlength="4" style="text-transform:uppercase;text-align:center;font-size:1.5em;letter-spacing:5px;">
+                <label for="roomCodeInput">رمز الغرفة</label>
+                <input type="text" id="roomCodeInput" dir="ltr" placeholder="ABCD" maxlength="4" style="text-transform:uppercase;text-align:center;font-size:1.5em;letter-spacing:5px;">
                 <button onclick="joinRoom()" class="btn-full btn-success">انضمام</button>
                 <button onclick="showScreen('homeScreen')" class="btn-full btn-secondary">رجوع</button>
             </div>
@@ -976,7 +989,8 @@
         <div id="lobbyScreen" class="screen">
             <div class="header">
                 <h1>غرفة الانتظار</h1>
-                <div class="room-code" id="displayRoomCode">----</div>
+                <div class="room-code" id="displayRoomCode" dir="ltr">----</div>
+                <button class="btn-secondary" onclick="copyCode(this)" aria-live="polite">نسخ الرمز</button>
             </div>
             <div class="card">
                 <h3>اللاعبون (<span id="playerCountDisplay">0</span>/<span id="maxPlayerDisplay">4</span>)</h3>
@@ -990,6 +1004,7 @@
 
         <!-- شاشة اللعبة -->
         <div id="gameScreen" class="screen">
+            <div id="phase" aria-live="polite"></div>
             <div id="roleCard" class="role-card">
                 <div class="role-icon" id="roleIcon">🔍</div>
                 <div class="role-title" id="roleTitle">دورك</div>
@@ -1001,11 +1016,8 @@
 
             <!-- اختيار القاتل -->
             <div id="murdererSelection" class="murderer-selection hidden">
-                <h3>🔪 أنت القاتل! اختر سلاح ودليل الجريمة</h3>
-                <div id="allPlayersItems" style="background:rgba(0,0,0,0.3);padding:10px;border-radius:8px;margin:15px 0;max-height:200px;overflow-y:auto;"></div>
-                <div class="alert alert-danger" style="margin-bottom:10px;padding:8px;">
-                    <p style="font-size:0.9em;"><strong>⚠️ اختر من بطاقاتك أنت فقط:</strong></p>
-                </div>
+                <details><summary>مراجعة بطاقات جميع اللاعبين</summary><div id="allPlayersItems"></div></details>
+                <h3>اختر من بطاقاتك</h3>
                 <h4 style="margin-top:10px;">⚔️ السلاح:</h4>
                 <div id="murdererWeapons" class="selection-grid"></div>
                 <h4 style="margin-top:15px;">🔍 الدليل:</h4>
@@ -1021,7 +1033,7 @@
             <div id="myItems" class="my-items hidden"></div>
 
             <div id="playersSection" class="card hidden">
-                <h3 style="margin-bottom:10px;">👥 اللاعبون</h3>
+                <h3 style="margin-bottom:10px;">بطاقات اللاعبين</h3>
                 <div id="playersList"></div>
             </div>
 
@@ -1031,13 +1043,13 @@
 
     <!-- شريط الأدلة السفلي (للجميع) -->
     <div id="cluesBar" class="clues-bar hidden">
-        <div class="clues-bar-header" onclick="toggleCluesBar()">
-            <h4 style="color:#2ecc71;">📋 أدلة الطبيب الشرعي (<span id="cluesCount">0</span>/6)</h4>
+        <button class="clues-bar-header" aria-expanded="false" aria-controls="cluesFull" onclick="toggleCluesBar()">
+            <h4 style="color:#2ecc71;">أدلة الطبيب الشرعي (<span id="cluesCount">0</span>/6)</h4>
             <div style="display:flex;align-items:center;gap:8px;">
-                <span style="font-size:0.75em;color:#aaa;">اضغط السهم لإظهار تفاصيل الأدلة</span>
+                <span style="font-size:0.75em;color:#aaa;">التفاصيل</span>
                 <span class="toggle-icon">▲</span>
             </div>
-        </div>
+        </button>
         <div class="clues-summary" id="cluesSummary"></div>
         <div class="clues-full" id="cluesFull">
             <!-- لوحة الطبيب الشرعي الكاملة -->
@@ -1260,7 +1272,18 @@
                 return a.name.localeCompare(b.name, 'ar');
             });
         }
+        async function copyCode(button) {
+            try {
+                await navigator.clipboard.writeText(game.roomCode);
+                button.textContent = 'تم النسخ';
+            } catch {
+                button.textContent = 'حدّد الرمز لنسخه يدويًا';
+            }
+            setTimeout(() => button.textContent = 'نسخ الرمز', 2500);
+        }
+
         function showScreen(id) {
+            if (!document.getElementById(id).classList.contains('active')) window.scrollTo(0, 0);
             document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
             var screen = document.getElementById(id);
             if (screen) {
@@ -1379,7 +1402,7 @@
             try {
                 var snap = await db.ref('publicRooms/detective').once('value');
                 var rooms = snap.val();
-                if (!rooms) { alert('لا توجد رومات عامة حالياً!'); btn.disabled=false; btn.textContent='⚡ انضمام سريع'; return; }
+                if (!rooms) { alert('لا توجد رومات عامة حالياً!'); btn.disabled=false; btn.textContent='انضمام سريع'; return; }
 
                 var foundCode = null;
                 for (var code in rooms) {
@@ -1387,16 +1410,16 @@
                     if (rs.exists() && !rs.val().started) { var pc = rs.val().players ? rs.val().players.length : 0; if (pc < (rs.val().maxPlayers || 12)) { foundCode = code; break; } }
                     else { db.ref('publicRooms/detective/' + code).remove(); }
                 }
-                if (!foundCode) { alert('لا توجد رومات متاحة!'); btn.disabled=false; btn.textContent='⚡ انضمام سريع'; return; }
+                if (!foundCode) { alert('لا توجد رومات متاحة!'); btn.disabled=false; btn.textContent='انضمام سريع'; return; }
 
                 var name = prompt('أدخل اسمك:');
-                if (!name || !name.trim()) { btn.disabled=false; btn.textContent='⚡ انضمام سريع'; return; }
+                if (!name || !name.trim()) { btn.disabled=false; btn.textContent='انضمام سريع'; return; }
                 
                 document.getElementById('playerName').value = name.trim();
                 document.getElementById('roomCodeInput').value = foundCode;
                 joinRoom();
             } catch(e) { alert('خطأ: ' + e.message); }
-            btn.disabled=false; btn.textContent='⚡ انضمام سريع';
+            btn.disabled=false; btn.textContent='انضمام سريع';
         }
 
         function joinRoom() {
@@ -1455,7 +1478,10 @@
             });
 
             var btn = document.getElementById('startBtn');
-            if (btn) btn.disabled = game.players.length < 4;
+            if (btn) {
+                btn.disabled = game.players.length < 4;
+                btn.textContent = btn.disabled ? 'بانتظار اكتمال ٤ لاعبين' : 'بدء التحقيق';
+            }
         }
 
         // ========== Start Game ==========
@@ -1607,6 +1633,9 @@
             if (!me) return;
             game.role = me.role;
 
+            document.getElementById('phase').textContent = ({
+                choosing: 'اختيار السلاح والدليل', playing: 'التحقيق والتصويت', witness_guess: 'كشف الشاهد'
+            })[game.phase] || 'نتيجة التحقيق';
             showRole(me);
             
             if (game.phase === 'choosing') {
@@ -1667,11 +1696,11 @@
             var desc = document.getElementById('roleDesc');
 
             var r = {
-                murderer: { i: '🔪', t: 'القاتل', d: 'اختر سلاحك ودليلك!' },
-                accomplice: { i: '🤝', t: 'الشريك', d: 'ساعد القاتل!' },
-                witness: { i: '👁️', t: 'الشاهد', d: 'تعرف المتهمَين!' },
-                forensic: { i: '🔬', t: 'الطبيب الشرعي', d: 'قدم الأدلة!' },
-                investigator: { i: '🔍', t: 'محقق', d: 'اكشف القاتل!' }
+                murderer: { i: '🔪', t: 'القاتل', d: 'حاول إبعاد الشبهات عنك.' },
+                accomplice: { i: '🤝', t: 'الشريك', d: 'ساعد القاتل على إخفاء هويته.' },
+                witness: { i: '👁️', t: 'الشاهد', d: 'وجّه المحققين دون أن تكشف دورك.' },
+                forensic: { i: '🔬', t: 'الطبيب الشرعي', d: 'افتح لوحة الأدلة أسفل الشاشة وقدّم تلميحاتك.' },
+                investigator: { i: '🔍', t: 'محقق', d: 'قارن التلميحات ببطاقات اللاعبين لكشف القاتل.' }
             }[p.role];
 
             card.className = 'role-card ' + p.role;
@@ -1734,12 +1763,13 @@
 
             var wDiv = document.getElementById('murdererWeapons');
             var eDiv = document.getElementById('murdererEvidence');
+            document.getElementById('confirmMurderBtn').disabled = !(selectedWeapon && selectedEvidence);
             wDiv.innerHTML = '';
             eDiv.innerHTML = '';
 
             p.weapons.forEach(function(w) {
                 var btn = document.createElement('button');
-                btn.className = 'sel-btn';
+                btn.className = 'sel-btn' + (selectedWeapon === w ? ' selected' : '');
                 btn.innerHTML = itemPhoto(w, WEAPONS);
                 btn.onclick = function() { selectMurder('w', w, btn); };
                 wDiv.appendChild(btn);
@@ -1747,7 +1777,7 @@
 
             p.evidence.forEach(function(e) {
                 var btn = document.createElement('button');
-                btn.className = 'sel-btn';
+                btn.className = 'sel-btn' + (selectedEvidence === e ? ' selected' : '');
                 btn.innerHTML = itemPhoto(e, EVIDENCE);
                 btn.onclick = function() { selectMurder('e', e, btn); };
                 eDiv.appendChild(btn);
@@ -1788,10 +1818,10 @@
             if (me.role !== 'forensic') {
                 var items = document.getElementById('myItems');
                 items.classList.remove('hidden');
-                var html = '<h4>🎒 أدواتي:</h4>';
-                html += '<div>⚔️ ';
+                var html = '<h4>بطاقاتي</h4>';
+                html += '<div class="hand">';
                 me.weapons.forEach(function(w) { html += '<span class="item-tag">' + itemPhoto(w, WEAPONS) + '</span>'; });
-                html += '</div><div style="margin-top:5px;">🔍 ';
+                html += '</div><div class="hand">';
                 me.evidence.forEach(function(e) { html += '<span class="item-tag">' + itemPhoto(e, EVIDENCE) + '</span>'; });
                 html += '</div>';
                 items.innerHTML = html;
@@ -1829,7 +1859,8 @@
 
         // ========== Clues Bar ==========
         function toggleCluesBar() {
-            document.getElementById('cluesBar').classList.toggle('expanded');
+            const expanded = document.getElementById('cluesBar').classList.toggle('expanded');
+            document.querySelector('.clues-bar-header').setAttribute('aria-expanded', expanded);
         }
 
         function updateCluesBar() {
@@ -2062,6 +2093,12 @@
             var votesOnMe = game.votes.filter(function(v) { return v.suspect === game.name; });
 
             checkAllVotedWrong();
+            if (game.role !== 'forensic') {
+                const hint = document.createElement('p');
+                hint.className = 'vote-hint';
+                hint.textContent = hasVoted ? 'تم تسجيل اتهامك' : 'لك اتهام واحد. اختر سلاحًا ودليلًا من نفس اللاعب ثم أكّد.';
+                container.appendChild(hint);
+            }
 
             if (votesOnMe.length > 0) {
                 var alertDiv = document.createElement('div');
@@ -2093,10 +2130,6 @@
                     card.classList.add('selected-suspect');
                 }
 
-                if (selectedSuspect === p.id && selectedSuspectWeapon && selectedSuspectEvidence && !hasVoted && game.role !== 'forensic') {
-                    card.classList.add('ready-vote');
-                }
-
                 var html = '<div class="player-header">';
                 if (!hasVoted && game.role !== 'forensic') {
                     html += '<span class="player-name" onclick="toggleSuspect(\'' + p.id + '\')">' + p.name + '</span>';
@@ -2105,38 +2138,23 @@
                 }
                 html += '</div>';
 
-                html += '<div class="player-items">';
-                html += '<span style="width:100%;font-size:0.8em;color:#e74c3c;margin-bottom:3px;">⚔️ الأسلحة:</span>';
-                p.weapons.forEach(function(w) {
-                    var sel = selectedSuspect === p.id && selectedSuspectWeapon === w;
-                    if (!hasVoted && game.role !== 'forensic' && selectedSuspect === p.id) {
-                        html += '<button class="item-btn weapon' + (sel ? ' selected' : '') + '" onclick="selectVoteItem(\'' + p.id + '\',\'w\',\'' + w + '\')">' + itemPhoto(w, WEAPONS) + '</button>';
-                    } else {
-                        html += '<span class="item-btn weapon" style="cursor:default;' + (selectedSuspect !== p.id ? 'opacity:0.7;' : '') + '">' + itemPhoto(w, WEAPONS) + '</span>';
-                    }
-                });
-                html += '</div>';
-
-                html += '<div class="player-items">';
-                html += '<span style="width:100%;font-size:0.8em;color:#3498db;margin-bottom:3px;">🔍 الأدلة:</span>';
-                p.evidence.forEach(function(e) {
-                    var sel = selectedSuspect === p.id && selectedSuspectEvidence === e;
-                    if (!hasVoted && game.role !== 'forensic' && selectedSuspect === p.id) {
-                        html += '<button class="item-btn evidence' + (sel ? ' selected' : '') + '" onclick="selectVoteItem(\'' + p.id + '\',\'e\',\'' + e + '\')">' + itemPhoto(e, EVIDENCE) + '</button>';
-                    } else {
-                        html += '<span class="item-btn evidence" style="cursor:default;' + (selectedSuspect !== p.id ? 'opacity:0.7;' : '') + '">' + itemPhoto(e, EVIDENCE) + '</span>';
-                    }
-                });
-                html += '</div>';
-
-                if (selectedSuspect === p.id && !hasVoted && game.role !== 'forensic') {
-                    html += '<button class="vote-btn btn-danger" onclick="submitVote(\'' + p.id + '\',\'' + p.name + '\')">🗳️ تأكيد التصويت</button>';
-                } else if (!hasVoted && game.role !== 'forensic') {
-                    html += '<button class="vote-btn btn-secondary" onclick="toggleSuspect(\'' + p.id + '\')">👆 اضغط للاتهام</button>';
+                const canVote = !hasVoted && game.role !== 'forensic';
+                const active = selectedSuspect === p.id;
+                function row(title, values, group, selected, type) {
+                    const buttons = values.map(value => {
+                        const photo = itemPhoto(value, group);
+                        if (!canVote) return `<span class="item-btn">${photo}</span>`;
+                        const pressed = active && selected === value;
+                        return `<button class="item-btn${pressed ? ' selected' : ''}" aria-pressed="${pressed}" data-type="${type}">${photo}</button>`;
+                    });
+                    return `<h4>${title}</h4><div class="player-items">${buttons.join('')}</div>`;
                 }
-
-                if (hasVoted && myVote && game.role !== 'forensic') {
-                    html += '<div class="alert alert-info" style="margin-top:10px;padding:8px;font-size:0.85em;">✅ لقد صوّت مسبقاً</div>';
+                html += row('الأسلحة', p.weapons, WEAPONS, selectedSuspectWeapon, 'w');
+                html += row('الأدلة', p.evidence, EVIDENCE, selectedSuspectEvidence, 'e');
+                if (canVote) {
+                    const ready = active && selectedSuspectWeapon && selectedSuspectEvidence;
+                    const label = !active ? 'اختر سلاحًا ودليلًا' : ready ? 'تأكيد الاتهام' : selectedSuspectWeapon ? 'اختر الدليل' : 'اختر السلاح';
+                    html += `<button class="vote-btn" ${ready ? '' : 'disabled'}>${label}</button>`;
                 }
 
                 var votesOn = game.votes.filter(function(v) { return v.suspect === p.name; });
@@ -2147,6 +2165,14 @@
                 }
 
                 card.innerHTML = html;
+                if (canVote) {
+                    card.querySelectorAll('button.item-btn').forEach((button, index) => {
+                        const type = button.dataset.type;
+                        const value = type === 'w' ? p.weapons[index] : p.evidence[index - p.weapons.length];
+                        button.onclick = () => selectVoteItem(p.id, type, value);
+                    });
+                    card.querySelector('.vote-btn').onclick = () => submitVote(p.id, p.name);
+                }
                 container.appendChild(card);
             });
         }
@@ -2248,6 +2274,7 @@
 
         // ========== End Game ==========
         function showWitnessGuess() {
+            window.scrollTo(0, 0);
             document.getElementById('playersSection').classList.add('hidden');
             document.getElementById('cluesBar').classList.add('hidden');
             document.getElementById('myItems').classList.add('hidden');
@@ -2320,6 +2347,8 @@
         }
 
         function showResult() {
+            document.getElementById('phase').textContent = 'نتيجة التحقيق';
+            window.scrollTo(0, 0);
             document.getElementById('playersSection').classList.add('hidden');
             document.getElementById('cluesBar').classList.add('hidden');
             document.getElementById('myItems').classList.add('hidden');
@@ -2450,6 +2479,8 @@
                     document.getElementById('witnessInfo').classList.add('hidden');
                     document.getElementById('roleCard').classList.add('hidden');
                     
+                    document.getElementById('cluesBar').classList.remove('expanded');
+                    document.querySelector('.clues-bar-header').setAttribute('aria-expanded', 'false');
                     // Clear chat messages for new game
                     document.getElementById('chatMessages').innerHTML = '<div class="chat-empty" id="chatEmpty"><div>💬<br>ابدأ المحادثة مع اللاعبين</div></div>';
                     if (typeof lastSenderId !== 'undefined') lastSenderId = null;
